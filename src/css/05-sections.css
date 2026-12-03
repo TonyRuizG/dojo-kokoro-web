@@ -26,7 +26,7 @@
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:hover { color: var(--azul); }
 .faq summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.faq summary i { position: relative; flex: 0 0 auto; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform 0.3s var(--ease); }
+.faq summary i { position: relative; flex: 0 0 auto; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform var(--dur-base) var(--ease-out); }
 .faq summary i::before, .faq summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
 .faq summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
 .faq details[open] summary i { transform: rotate(45deg); }
@@ -34,7 +34,11 @@
 .faq__a { padding: 0 48px 24px 0; }
 .faq__a p { max-width: 60ch; font-size: 15px; line-height: 1.8; color: var(--muted); }
 .faq__a a { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.faq details[open] .faq__a { animation: faq-in 0.28s ease both; }
+.faq details[open] .faq__a { animation: faq-in var(--dur-base) var(--ease-out) both; }
+/* La respuesta se despliega desde su pregunta (navegadores que animan la altura de <details>; en los demás se abre de golpe) */
+.faq details { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } .faq__a { padding-right: 0; } }
 @media (prefers-reduced-motion: reduce) { .faq details[open] .faq__a { animation: none; } .faq summary i { transition: none; } }
@@ -51,7 +55,7 @@
 .feat {
   position: relative; padding: 26px 28px 30px; background: var(--ink); color: var(--cream);
   display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
-  transition: background-color 0.35s;
+  transition: background-color var(--dur-fast);
 }
 .feat:hover { background-color: var(--ink-2); }
 .feat__k { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--on-dark); }
@@ -68,7 +72,7 @@
 .pillar {
   position: relative; min-height: 360px; padding: 29px 29px 34px; color: var(--cream);
   display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-  transition: transform 0.35s;
+  transition: transform var(--dur-base);
 }
 .pillar:hover { transform: translateY(-8px); }
 .pillar--ink { background: var(--ink); }
@@ -118,7 +122,7 @@
 /* ---------- Horarios (tabla) ---------- */
 .board-row { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 48px; gap: 16px; align-items: center; }
 .board-head { border-top: 1px solid var(--ink); padding: 16px 20px; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted-2); }
-.board-row.row { padding: 22px 20px; border-top: 1px solid var(--line); transition: background-color 0.2s; }
+.board-row.row { padding: 22px 20px; border-top: 1px solid var(--line); transition: background-color var(--dur-fast); }
 .board-row.row:last-of-type { border-bottom: 1px solid var(--ink); }
 .board-row.row:hover { background-color: #e9e5da; }
 .board__grp { display: flex; gap: 18px; align-items: baseline; }
@@ -144,7 +148,7 @@
 .tile {
   position: relative; overflow: hidden; padding: 24px 28px 26px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 18px; color: var(--cream);
-  transition: transform 0.35s;
+  transition: transform var(--dur-base);
 }
 .tile:hover { transform: translateY(-8px); }
 .tile--ink { background: var(--ink); }
@@ -160,7 +164,7 @@
   position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 16px;
   font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
 }
-.tile .go span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(243, 240, 232, 0.5); border-radius: 50%; font-size: 20px; letter-spacing: 0; transition: background-color 0.25s, color 0.25s; }
+.tile .go span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(243, 240, 232, 0.5); border-radius: 50%; font-size: 20px; letter-spacing: 0; transition: background-color var(--dur-fast), color var(--dur-fast); }
 .tile:hover .go span { background: var(--verde); border-color: var(--verde); color: var(--ink); }
 
 /* ---------- Horarios y ubicación en un mismo bloque (.start): la sede es una tarjeta junto a la tabla ---------- */
@@ -209,7 +213,7 @@
 .field input {
   width: 100%; min-height: 50px; padding: 0 16px; border: 2px solid #8f8e86; border-radius: 0;
   background: #fff; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 500;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .field input::placeholder { color: #6d6f68; }
 .field input:hover { border-color: var(--ink); }
@@ -240,7 +244,7 @@
 .site-footer { background: var(--ink); color: var(--cream); padding: 44px 0 24px; overflow: hidden; }
 .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-.foot-nav a { padding: 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transition: opacity 0.2s; }
+.foot-nav a { padding: 12px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transition: opacity var(--dur-fast); }
 .foot-nav a:hover { opacity: 0.7; }
 .foot-nav a[aria-current='page'] { color: var(--verde); }
 .foot-word {
@@ -254,7 +258,7 @@
   font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--on-dark);
 }
 .foot-bot .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
-.foot-bot .links a { display: inline-flex; align-items: center; gap: 9px; padding: 10px 0; color: var(--cream); transition: opacity 0.2s; }
+.foot-bot .links a { display: inline-flex; align-items: center; gap: 9px; padding: 10px 0; color: var(--cream); transition: opacity var(--dur-fast); }
 .foot-bot .links a:hover { opacity: 0.7; }
 .foot-bot .links img { display: block; width: 20px; height: 20px; }
 

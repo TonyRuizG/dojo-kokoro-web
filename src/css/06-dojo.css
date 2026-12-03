@@ -32,20 +32,22 @@
 
 /* Ocho valores: tarjetas con ventana informativa */
 .vals8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.valor { position: relative; min-width: 0; }
+.valor { position: relative; min-width: 0; transition: opacity var(--dur-base); }
+/* Con una tarjeta abierta (valores y cinturones), las demás se atenúan para dirigir la atención */
+.vals8:has(.valor.is-open) .valor:not(.is-open), .obis:has(.obi.is-open) .obi:not(.is-open) { opacity: 0.55; }
 .valor.is-open { z-index: 30; }
 .valor__btn {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; height: 100%; min-height: 260px;
   padding: 24px 22px 22px; border: 0; border-top: 4px solid var(--azul); border-radius: 0; background: var(--cream); color: var(--ink);
   text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.3s, color 0.3s, transform 0.3s var(--ease);
+  transition: background-color var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-out);
 }
 .valor__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.valor__ico { display: block; width: 52px; height: 52px; color: var(--azul); transition: color 0.3s; }
+.valor__ico { display: block; width: 52px; height: 52px; color: var(--azul); transition: color var(--dur-base); }
 .valor__ico svg { display: block; width: 100%; height: 100%; }
 .valor__num { position: absolute; top: 22px; right: 62px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted-2); }
 .valor__name { margin-top: auto; font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; max-width: 100%; }
-.valor__more { position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; color: var(--muted); transition: transform 0.3s var(--ease), color 0.3s; }
+.valor__more { position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; color: var(--muted); transition: transform var(--dur-base) var(--ease-out), color var(--dur-base); }
 .valor__more::before, .valor__more::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
 .valor__more::after { transform: translate(-50%, -50%) rotate(90deg); }
 .valor.is-open .valor__btn { background: var(--ink); color: var(--cream); }
@@ -61,7 +63,7 @@
 html.js .valor__pop {
   position: absolute; top: 100%; left: 0; z-index: 40; width: min(340px, calc(100vw - 2 * var(--pad-x))); padding-top: 10px;
   visibility: hidden; opacity: 0; transform: translateY(6px) scale(0.98); transform-origin: top left; pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.22s var(--ease), visibility 0s linear 0.22s;
+  transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
 }
 /* Las ventanas de las columnas de la derecha nacen alineadas a la derecha para no ensanchar la página mientras están ocultas. */
 html.js .valor:nth-child(4n+3) .valor__pop, html.js .valor:nth-child(4n) .valor__pop { left: auto; right: 0; }
@@ -83,7 +85,7 @@ html:not(.js) .valor__pop-in { border-top-width: 1px; box-shadow: none; }
 .plaque--kun {
   min-height: 260px; padding: 24px 22px 26px; background: var(--ink); border-top: 4px solid var(--verde);
   display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-  transition: transform 0.35s;
+  transition: transform var(--dur-base);
 }
 .plaque--kun:hover { transform: translateY(-6px); }
 .plaque--kun .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -97,7 +99,7 @@ html:not(.js) .valor__pop-in { border-top-width: 1px; box-shadow: none; }
 .sensei-head h2 span { display: inline-block; font-size: clamp(17px, 2vw, 26px); font-weight: 500; letter-spacing: 0.08em; color: var(--verde-hondo); }
 .sensei-head p { margin: 14px auto 0; max-width: 520px; font-size: 15px; line-height: 1.7; color: var(--muted); }
 .gs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 16px); align-items: stretch; max-width: 880px; margin: 0 auto; }
-.sensei { min-width: 0; background: var(--ink); color: var(--cream); border-top: 4px solid var(--verde); display: flex; flex-direction: column; transition: transform 0.35s; }
+.sensei { min-width: 0; background: var(--ink); color: var(--cream); border-top: 4px solid var(--verde); display: flex; flex-direction: column; transition: transform var(--dur-base); }
 .sensei:hover { transform: translateY(-6px); }
 .sensei__ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-2); }
 .sensei__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
@@ -168,7 +170,7 @@ html:not(.js) .valor__pop-in { border-top-width: 1px; box-shadow: none; }
 
 /* Cinturones y su significado: tarjetas marfil sobre azul noche que se amplían por dentro (cursor, toque o teclado) */
 .obis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.obi { grid-column: span 2; min-width: 0; background: var(--cream); color: var(--ink); border-top: 4px solid var(--azul); transition: border-color 0.3s; }
+.obi { grid-column: span 2; min-width: 0; background: var(--cream); color: var(--ink); border-top: 4px solid var(--azul); transition: border-color var(--dur-base), opacity var(--dur-base); }
 .obi:nth-child(7) { grid-column: 2 / span 2; }   /* tercera fila: café y negro, centrados */
 .obi:nth-child(8) { grid-column: 4 / span 2; }
 .obi.is-open { border-top-color: var(--verde); }
@@ -182,15 +184,15 @@ html:not(.js) .valor__pop-in { border-top-width: 1px; box-shadow: none; }
 .obi__jp { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-2); }
 .obi__d { margin-top: 8px; min-height: 3.2em; font-size: 15px; line-height: 1.6; }   /* dos líneas: la fila queda pareja */
 @media (min-width: 1200px) { .obi__d { min-height: 0; } }   /* aquí todas caben en una línea */
-.obi__more { position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; color: var(--muted); transition: transform 0.3s var(--ease); }
+.obi__more { position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border: 1.5px solid currentColor; border-radius: 50%; color: var(--muted); transition: transform var(--dur-base) var(--ease-out); }
 .obi__more::before, .obi__more::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
 .obi__more::after { transform: translate(-50%, -50%) rotate(90deg); }
 .obi.is-open .obi__more { transform: rotate(45deg); }
 /* Texto ampliado: se despliega dentro de la tarjeta (0fr → 1fr). Sin JavaScript queda siempre visible. */
 .obi__mas { display: grid; grid-template-rows: 1fr; }
 .obi__mas > div { min-height: 0; overflow: hidden; }
-html.js .obi__mas { grid-template-rows: 0fr; transition: grid-template-rows 0.32s var(--ease); }
-html.js .obi__mas > div { visibility: hidden; transition: visibility 0s linear 0.32s; }
+html.js .obi__mas { grid-template-rows: 0fr; transition: grid-template-rows var(--dur-base) var(--ease-out); }
+html.js .obi__mas > div { visibility: hidden; transition: visibility 0s linear var(--dur-base); }
 html.js .obi.is-open .obi__mas { grid-template-rows: 1fr; }
 html.js .obi.is-open .obi__mas > div { visibility: visible; transition-delay: 0s; }
 .obi__mas p { margin: 0 22px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.7; color: var(--muted); }
@@ -254,7 +256,7 @@ html:not(.js) .obi__more { display: none; }
   display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 40px; padding: 8px 14px;
   border: 1px solid rgba(243, 240, 232, 0.35); color: var(--cream);
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
 }
 .backer__links a:hover { border-color: var(--verde); color: var(--verde); }
 .backer__links img { display: block; flex: 0 0 auto; width: 18px; height: 18px; }
@@ -263,7 +265,7 @@ html:not(.js) .obi__more { display: none; }
 /* Galería */
 .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .gal__item { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--ink-2); }
-.gal__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+.gal__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease-out); }
 .gal__item:hover img { transform: scale(1.04); }
 .gal__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 14px; background: linear-gradient(transparent, rgba(15, 16, 25, 0.85)); color: var(--cream); font-size: 13px; line-height: 1.4; }
 .gal--empty { display: block; }
@@ -280,7 +282,7 @@ html:not(.js) .obi__more { display: none; }
   border: 1px solid var(--ink); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
 }
 .gal__more summary::-webkit-details-marker { display: none; }
-.gal__more summary span:last-child { font-size: 22px; font-weight: 400; transition: transform 0.3s; }
+.gal__more summary span:last-child { font-size: 22px; font-weight: 400; transition: transform var(--dur-base); }
 .gal__more[open] summary span:last-child { transform: rotate(45deg); }
 .gal__more .gal { margin-top: 12px; }
 

@@ -67,6 +67,8 @@
         if (e.key === 'Escape' && hdr.classList.contains('menu-open')) { setMenu(false); btn.focus(); }
       });
       window.addEventListener('resize', function () { if (window.innerWidth > 1020) setMenu(false); });
+      // tocar fuera (sobre la página atenuada) cierra el menú
+      doc.addEventListener('click', function (e) { if (hdr.classList.contains('menu-open') && !hdr.contains(e.target)) setMenu(false); });
     }
   })();
 
@@ -84,6 +86,8 @@
     var lockId = '';
     var lockUntil = 0;
     var raf = 0;
+    // igual que 04-snav.css: en celulares y pantallas táctiles se usa el botón con panel
+    var narrowMq = window.matchMedia('(max-width: 700px), (pointer: coarse)');
 
     function render() {
       var ai = ids.indexOf(st.active);
@@ -117,7 +121,7 @@
           var el = doc.getElementById(ids[i]);
           if (el && el.getBoundingClientRect().top <= vh * 0.5) active = ids[i];
         }
-        var narrow = (window.innerWidth || 1200) <= 700;
+        var narrow = narrowMq.matches;
         if (lockId) {
           if (Date.now() > lockUntil) lockId = '';
           else if (lockId === '__top') { if (!past) lockId = ''; else active = st.active || active; }
@@ -141,6 +145,7 @@
     });
     if (top) top.addEventListener('click', function () { lockId = '__top'; lockUntil = Date.now() + 2000; patch({ open: false }); });
     if (tog) tog.addEventListener('click', function () { patch({ open: !st.open }); });
+    doc.addEventListener('click', function (e) { if (st.open && !root.contains(e.target)) patch({ open: false }); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) patch({ open: false }); });
     tick();
   })();
@@ -154,6 +159,13 @@
     var status = form.querySelector('[data-ask-status]');
     var template = form.getAttribute('data-template') || '';
     var base = form.getAttribute('action');
+    var sendBtn = form.querySelector('[type=submit]');
+    var doneTimer = 0;
+    // la ✓ del botón se ve 1,4 s con la página a la vista: si WhatsApp abrió otra pestaña, se cuenta al volver
+    function holdDone() {
+      clearTimeout(doneTimer);
+      if (!doc.hidden) doneTimer = setTimeout(function () { sendBtn.classList.remove('is-done'); doc.removeEventListener('visibilitychange', holdDone); }, 1400);
+    }
 
     function msg(input, kind) { return doc.getElementById(input.id + '-' + kind); }
     function show(input, kind, on) {
@@ -215,6 +227,11 @@
       }
       var url = buildUrl();
       openWhatsApp(url);
+      if (sendBtn) {   // confirmación breve: la flecha pasa a ✓
+        sendBtn.classList.add('is-done');
+        doc.addEventListener('visibilitychange', holdDone);
+        holdDone();
+      }
       if (status) {
         status.textContent = 'Abriendo WhatsApp en otra pestaña. Si no se abre, ';
         var link = doc.createElement('a');
@@ -419,7 +436,7 @@
       if (url.pathname === location.pathname && url.search === location.search) return; // ancla en la misma página
       e.preventDefault();
       root.classList.add('leaving');
-      setTimeout(function () { location.href = url.href; }, 190);
+      setTimeout(function () { location.href = url.href; }, 120);   // = --dur-fast (00-base.css)
     });
   })();
 })();
