@@ -1,8 +1,8 @@
 # Dojo Kokoro Karate-Do Shotokan: sitio web (instrucciones para Claude)
 
 Sitio estático del dojo (Santa Bárbara de Heredia, Costa Rica). Dueño: Anthony Ruiz («Tony» o «Keko»), sensei y organizador del dojo.
-Publicado en Cloudflare Workers: https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev
-El dominio propio previsto (dojokokorocr.com) todavía NO está comprado ni configurado: no lo toques hasta que Tony lo pida.
+Dominio oficial (desde la 4.4.4): https://dojokokoro.com (Cloudflare Registrar y Workers; `www` redirige con 301 al dominio sin `www`). Sale de `src/site.json` → `url`, de donde se generan canonical, Open Graph, datos estructurados, sitemap y robots.txt.
+La dirección técnica del Worker (https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev) sigue activa: no la quites. La configuración de Cloudflare (dominio, DNS, redirecciones, despliegues) se maneja desde el panel, no desde el código.
 
 ## Cómo trabajar con Tony
 - Responde en español, con tono cálido, claro y breve. Explica sin jerga qué cambiaste y cómo verlo.
@@ -62,4 +62,4 @@ Contenido aprobado:
 - Espaciado (desde la 4.3): `--sec-y` (espacio vertical de las secciones) y `--h2-k` (escala de los títulos de sección) viven en `src/css/00-base.css`. Inicio usa un `--sec-y` menor con la clase `pg-inicio` de `<body>` (`src/css/01-layout.css`); cada página lleva su clase `pg-<nombre>`. El título de las portadas también se limita por la altura de la pantalla (`vh`) para caber en portátiles pequeños: no quitar ese límite. Las tarjetas con poco texto no llevan alturas mínimas grandes y sus kanji van como marca de agua en una esquina. En celular, las cuadrículas compactas (Dojo Kun, etapas deportivas, criterios) se quedan en dos columnas cuando el ancho alcanza.
 
 ## Pendientes
-Están en `docs/PENDIENTES.md` (cinturones, calendario de torneos, fotos reales, cartas de respaldo, revisión de kanji decorativos, dominio propio).
+Están en `docs/PENDIENTES.md` (cinturones, calendario de torneos, fotos reales, cartas de respaldo, revisión de kanji decorativos).

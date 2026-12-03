@@ -4,7 +4,7 @@ Sitio web de **Dojo Kokoro Karate-Do Shotokan**, Santa Bárbara de Heredia, Cost
 
 Es un sitio estático de tres páginas, sin dependencias, sin base de datos y sin cuentas de usuario. El contacto se hace por **WhatsApp** (+506 8514-5922).
 
-> **Sitio publicado:** <https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev> (Cloudflare Workers) · **Repositorio:** <https://github.com/TonyRuizG/dojo-kokoro-web>
+> **Sitio publicado:** <https://dojokokoro.com> (Cloudflare Workers; dirección técnica del Worker: <https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev>) · **Repositorio:** <https://github.com/TonyRuizG/dojo-kokoro-web>
 
 | Página | Ruta | Para qué sirve |
 |---|---|---|
@@ -113,12 +113,9 @@ El flujo es: **cambias archivos en `src/` → los subes a GitHub (`main`) → Cl
 
 ### Dirección del sitio y dominio propio
 
-La dirección pública está en `src/site.json` → `url` (hoy la de `workers.dev`) y de ella salen las URL canónicas, Open Graph, `sitemap.xml` y `robots.txt`. Los enlaces internos son relativos, así que el sitio funciona igual en cualquier dominio.
+La dirección pública es **`https://dojokokoro.com`** (desde la 4.4.4) y está en `src/site.json` → `url`. De ella salen las URL canónicas, Open Graph, los datos estructurados, `sitemap.xml` y `robots.txt`. Los enlaces internos son relativos, así que el sitio funciona igual en cualquier dominio, también en la dirección técnica de `workers.dev`, que sigue activa.
 
-Cuando compres el dominio (previsto: `dojokokorocr.com`, **aún no configurado**):
-
-1. Agrégalo al proyecto en Cloudflare (*Settings → Domains & Routes*).
-2. Cambia `url` en `src/site.json` (o define `SITE_URL` en las variables de compilación de Cloudflare) y vuelve a publicar: las URL canónicas y el sitemap se actualizan solos.
+El dominio está registrado en Cloudflare Registrar y conectado al Worker (*Settings → Domains & Routes*); `www.dojokokoro.com` redirige con 301 a `dojokokoro.com`. Si algún día cambia, modifica `url` en `src/site.json` y vuelve a publicar (una variable `SITE_URL` en la compilación de Cloudflare tendría prioridad sobre ese valor).
 
 ## Cómo actualizar el contenido
 

@@ -2,32 +2,26 @@
 
 El sitio público **no muestra avisos de «pendiente»**: solo publica información confirmada. Esta lista es la referencia interna de lo que falta para completar secciones. (Para ver los avisos mientras trabajas: `SHOW_PENDING=true node build.mjs`).
 
-## Antes de publicar el dominio propio
-
-| # | Qué | Dónde se cambia |
-|---|---|---|
-| 1 | **Dominio propio** (previsto `dojokokorocr.com`, aún no comprado ni configurado). Hoy el sitio usa la dirección de `workers.dev`. | `src/site.json` → `url` (o `SITE_URL` en Cloudflare). Ver README. |
-
 ## Datos de texto
 
 | # | Qué falta | Sección |
 |---|---|---|
-| 2 | **Requisitos de cada examen** de cinturón (la escala de colores, con 2 niveles en morado y 3 en café, ya está publicada desde la 4.4.1). | Cinturones y su significado / Progresión por cinturones |
-| 3 | **Calendario de torneos** y categorías competitivas. | Nuestro dojo → Desarrollo deportivo |
-| 4 | **Logros** (cuando el dojo decida compartirlos): año, torneo, categoría y resultado. Hoy se muestra «Construye una historia con nosotros». Nombres de atletas solo con autorización. | `src/data/logros.json` |
-| 5 | **Trayectoria de los senseis** (opcional): especialidades, certificaciones adicionales o datos verificables que quieran sumar. Hoy se muestran años de práctica, «Seleccionado/a Nacional» y «1er Dan». | Nuestro dojo → Senseis |
-| 6 | **Asociación Kokoro Santa Bárbara:** cartas o enlaces que verifiquen el apoyo de cada organización de respaldo, si existen. | Respaldo institucional |
-| 7 | **Kanji decorativos** (道場, 先生, 心, los del Dojo Kun, etc.): vienen del diseño original y de la tradición del Dojo Kun; conviene que los revise alguien que hable japonés, como se hizo con los valores. | Varias secciones |
+| 1 | **Requisitos de cada examen** de cinturón (la escala de colores, con 2 niveles en morado y 3 en café, ya está publicada desde la 4.4.1). | Cinturones y su significado / Progresión por cinturones |
+| 2 | **Calendario de torneos** y categorías competitivas. | Nuestro dojo → Desarrollo deportivo |
+| 3 | **Logros** (cuando el dojo decida compartirlos): año, torneo, categoría y resultado. Hoy se muestra «Construye una historia con nosotros». Nombres de atletas solo con autorización. | `src/data/logros.json` |
+| 4 | **Trayectoria de los senseis** (opcional): especialidades, certificaciones adicionales o datos verificables que quieran sumar. Hoy se muestran años de práctica, «Seleccionado/a Nacional» y «1er Dan». | Nuestro dojo → Senseis |
+| 5 | **Asociación Kokoro Santa Bárbara:** cartas o enlaces que verifiquen el apoyo de cada organización de respaldo, si existen. | Respaldo institucional |
+| 6 | **Kanji decorativos** (道場, 先生, 心, los del Dojo Kun, etc.): vienen del diseño original y de la tradición del Dojo Kun; conviene que los revise alguien que hable japonés, como se hizo con los valores. | Varias secciones |
 
 ## Fotografías
 
 | # | Qué | Para qué |
 |---|---|---|
-| 8 | **Fotos reales** de entrenamientos, katas, kumite, graduaciones, torneos, comunidad e instructores con alumnos. Con autorización de padres o encargados si aparecen menores. | Galería deportiva (hoy muestra «Próximamente»; se llena sola al agregar fotos) |
-| 9 | **Fotos del lugar de entrenamiento** (Salón Comunal de ADI Birrí). | Sección de ubicación |
-| 10 | Una **foto de portada auténtica**, si quieren portada con fotografía en lugar del logo difuminado. | Las tres páginas |
-| 11 | Confirmar que las **fotos de los senseis** son las definitivas y sumar fotos de trayectoria si las hay. | Nuestro dojo → Senseis |
-| 12 | Imagen para compartir en redes (desde la 4.0 se genera con el logo y la paleta oficial; puede reemplazarse por una foto real de 1200×630). | `src/assets/img/og-kokoro.jpg` |
+| 7 | **Fotos reales** de entrenamientos, katas, kumite, graduaciones, torneos, comunidad e instructores con alumnos. Con autorización de padres o encargados si aparecen menores. | Galería deportiva (hoy muestra «Próximamente»; se llena sola al agregar fotos) |
+| 8 | **Fotos del lugar de entrenamiento** (Salón Comunal de ADI Birrí). | Sección de ubicación |
+| 9 | Una **foto de portada auténtica**, si quieren portada con fotografía en lugar del logo difuminado. | Las tres páginas |
+| 10 | Confirmar que las **fotos de los senseis** son las definitivas y sumar fotos de trayectoria si las hay. | Nuestro dojo → Senseis |
+| 11 | Imagen para compartir en redes (desde la 4.0 se genera con el logo y la paleta oficial; puede reemplazarse por una foto real de 1200×630). | `src/assets/img/og-kokoro.jpg` |
 
 ## Ya confirmado por el dojo (versión 3.1)
 
