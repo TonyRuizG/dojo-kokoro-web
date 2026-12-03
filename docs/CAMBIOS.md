@@ -1,6 +1,6 @@
 # Resumen de cambios
 
-**Versión actual: 4.4.3** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
+**Versión actual: 4.4.4** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
 
 Punto de partida: la página única de Dojo Kokoro (versión 15, un solo archivo HTML empaquetado).
 Resultado: un sitio de tres páginas, organizado y listo para publicar. La versión original está intacta en `respaldo-original/`.
@@ -281,3 +281,16 @@ Revisión del sitio con diez principios de interfaz. No se rediseñó nada: camb
 
 - **Arreglo de paso:** en Inicio, el acomodo suave del desplazamiento ahora también se apaga mientras se presiona el botón del formulario. Antes volvía en el mismo instante en que el campo perdía el foco y, a veces, la página saltaba bajo el cursor y el clic se perdía (la prueba `final` lo encontró de forma intermitente).
 - **Verificación:** compilación y revisor del sitio sin errores; pruebas `final` (3 corridas), `valores` y `layout` sin fallas; `contraste` igual que en la 4.4.2 (los avisos de siempre del encabezado transparente). Comparación píxel por píxel con la 4.4.2 y movimiento reducido: sin cambios de aspecto en reposo, salvo el atenuado nuevo con el panel de secciones abierto (las zonas de las fotos de los senseis varían también al comparar una versión consigo misma). Prueba de comportamiento aparte para la ✓, el atenuado, la barra táctil, la ampliación de las preguntas y el movimiento reducido: 25 de 25.
+
+## 23. Versión 4.4.4 — Dominio oficial dojokokoro.com
+
+Actualización técnica de dominio y SEO. No cambia nada visible: diseño, textos, animaciones, formulario y WhatsApp siguen igual.
+
+- **Dirección oficial:** `src/site.json` → `url` pasa de `https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev` a `https://dojokokoro.com`. De ese valor salen, sin otros cambios de código:
+  - canonical de cada página: `https://dojokokoro.com/`, `https://dojokokoro.com/nuestro-dojo/` y `https://dojokokoro.com/programa-educativo/`;
+  - `og:url`, `og:image` y `twitter:image` (la misma imagen `assets/img/og-kokoro.jpg`, ahora con el dominio nuevo);
+  - datos estructurados (JSON-LD): `@id`, `url`, `image`, `logo` e `isPartOf`;
+  - `sitemap.xml` (las tres páginas) y la línea `Sitemap:` de `robots.txt`.
+- **Nombre para redes:** `og:site_name` pasa de «Dojo Kokoro» a «Dojo Kokoro Costa Rica» (`src/site.json` → `name`, que solo se usa ahí). Títulos, descripciones y datos institucionales del JSON-LD quedan como estaban.
+- **Sin cambios:** reglas de `robots.txt`, enlaces internos (ya eran relativos), página 404 (sigue con `noindex` y con su canonical hacia Inicio, como antes), `netlify.toml` y `vercel.json`. La dirección técnica de `workers.dev` sigue funcionando.
+- **Documentación:** `CLAUDE.md`, `README.md` y `docs/PENDIENTES.md` (el dominio propio deja de estar pendiente). La mención de `workers.dev` en la sección 9 de este archivo se conserva como historia.
