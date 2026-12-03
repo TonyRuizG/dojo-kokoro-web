@@ -1,6 +1,6 @@
 # Resumen de cambios
 
-**Versión actual: 4.4.1** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
+**Versión actual: 4.4.2** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
 
 Punto de partida: la página única de Dojo Kokoro (versión 15, un solo archivo HTML empaquetado).
 Resultado: un sitio de tres páginas, organizado y listo para publicar. La versión original está intacta en `respaldo-original/`.
@@ -245,3 +245,19 @@ Reorganización estratégica de la página Inicio para mejorar la experiencia de
 - **Enlaces para verificar el respaldo:** en «Respaldo nacional e internacional» (Nuestro dojo) y «Un programa con respaldo» (Programa educativo), que comparten la misma pieza (`src/partials/backers.html`), ISKF Costa Rica tiene los botones «Sitio web» y «Facebook», y el CCDR de Santa Bárbara su correo institucional y «Facebook», para que cualquier persona pueda verificar ese respaldo. Los enlaces viven en `src/site.json` → `respaldo`. Los dos íconos nuevos que entregó Tony (correo y sitio web) se pasaron a blanco sobre fondo transparente, de 48 × 48 px, como los de Facebook, Instagram y WhatsApp (`src/assets/icons/correo.png` y `web.png`). `tools/revisar-sitio.mjs` sigue rechazando cualquier correo visible salvo los de `respaldo`. Se comprobó que los tres enlaces responden.
 - **Altura de Nuestro dojo:** la sección suma 958 px en computadora (13206 → 14164), 1240 en tableta (14967 → 16207) y 1518 en celular (16979 → 18497).
 - **Verificación:** compilación y revisor del sitio sin errores; pruebas `final` y `valores` sin fallas; `layout` sin avisos; `contraste` solo con los avisos de siempre del encabezado transparente; la revisión de 187 comprobaciones sin fallas; 93 de anclas y desplazamiento horizontal; 91 de «Criterios de evaluación» (ya con el nuevo orden); 114 de la 4.4; 102 de los cinturones (orden, colores, cuadrícula en 7 tamaños, cursor, toque en iPhone, Android y iPad, teclado, una abierta a la vez, movimiento reducido y sin JavaScript); y 76 del acomodo suave (solo en Inicio, cerca de cada sección, secciones largas libres, rueda y toque sin retrocesos ni saltos bruscos, menú lateral y formulario). Tras compactar «Empieza hoy» se repitieron todas, con la prueba `final` cubriendo el formulario (errores, edades no válidas, mensaje exacto de WhatsApp y que el primer toque en el botón lo abra) y 135 de las tres portadas en nueve tamaños.
+
+## 21. Versión 4.4.2 — Radios concéntricos
+
+Cuando un elemento redondeado está dentro de otro, sus curvas comparten el centro: radio interior = R − borde − separación, sin bajar de R/2. Con separaciones grandes, desde R/2 vuelve poco a poco al radio propio del elemento interior, y lo alcanza cuando borde + separación llega a 2R.
+
+- **Sistema reutilizable** (`src/css/01-layout.css`): el contenedor declara, sin unidades, `--R` (su radio), `--b` (su borde) y `--p` (la separación real hasta el hijo), y los usa en su propio `border-radius`, `border` y `padding`. El hijo lleva la clase `.r-in` (versión base) o `.r-in--full` (separación grande, con `--own`, su radio propio). La fórmula está escrita una sola vez.
+- **Auditoría:** el sitio es de esquinas rectas y solo tiene tres pares de redondeos anidados. Los demás redondeos son círculos sueltos (botones de flecha, «+», números del proceso, íconos del encabezado) o están dentro de cajas rectas, donde la regla no aplica.
+
+| Par | R | Borde | Separación | Hijo antes → después |
+|---|---|---|---|---|
+| Botón de portada («Ver horarios», «Conoce a los senseis») → cuadro de la flecha | 8 | 2 | 10 (grande: versión completa, radio propio 6) | 6 → 5,33 px |
+| Barra lateral en computadora → indicador y enlaces | 18 | 1 | 3 (los botones de 28 px sobresalen 1 px del relleno de 4 px) | 14 → 14 px (ya era concéntrica) |
+| Panel de la barra lateral en celular → indicador y enlaces | 22 | 1 | 6 | 22 (cápsula) → 15 px |
+
+- **Sin otros cambios:** colores, textos y medidas siguen igual. La comparación píxel por píxel con la 4.4.1 solo encuentra diferencias en las esquinas de la flecha y en el indicador del panel; las zonas de las fotos de los senseis también varían al comparar una misma versión consigo misma.
+- **Verificación:** compilación y revisor del sitio sin errores; pruebas `final`, `valores` y `layout` sin fallas; `contraste` solo con los avisos de siempre del encabezado transparente.

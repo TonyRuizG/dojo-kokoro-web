@@ -54,8 +54,10 @@
 .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
 .hero .link-arrow { border-bottom-color: rgba(243, 240, 232, 0.6); }
 /* Acción principal de la portada: «Ver horarios» (Inicio) y «Conoce a los senseis» (Nuestro dojo) */
-.hero__go { min-height: 66px; gap: 28px; padding: 0 12px 0 32px; border-radius: 8px; font-size: 14px; letter-spacing: 0.14em; }
-.hero__go .btn-main__ico { width: 42px; height: 42px; border-radius: 6px; font-size: 22px; }
+/* Radios concéntricos (01-layout.css): la flecha queda a 10 px del borde (66 − 2·2 − 42) / 2, una separación grande
+   para un radio de 8: usa la versión completa y vuelve en parte a su propio radio (6). */
+.hero__go { --R: 8; --p: 10; min-height: 66px; gap: 28px; padding: 0 12px 0 32px; border-radius: calc(var(--R) * 1px); font-size: 14px; letter-spacing: 0.14em; }
+.hero__go .btn-main__ico { --own: 6; width: 42px; height: 42px; font-size: 22px; }
 
 .meta {
   margin-top: 44px; border-top: 1px solid rgba(243, 240, 232, 0.25); padding-top: 20px;

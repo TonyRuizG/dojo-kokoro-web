@@ -10,6 +10,20 @@
 
 .sec { padding: var(--sec-y) 0; }
 .sec--tight { padding: clamp(40px, 5vw, 64px) 0; }   /* franja breve: accesos secundarios */
+
+/* ---------- Radios concéntricos ----------
+   Un elemento redondeado dentro de otro comparte el centro de su curva: radio interior = R − borde − separación,
+   sin bajar de R/2. El contenedor declara, sin unidades, su radio (--R), su borde (--b) y la separación real
+   hasta el hijo (--p), y usa esos mismos valores en su border-radius, border y padding. El hijo usa una de estas clases:
+   .r-in        versión base (separaciones pequeñas).
+   .r-in--full  separación grande: desde R/2 vuelve poco a poco a su propio radio (--own) y lo alcanza cuando
+                borde + separación llega a 2R. */
+.r-in { border-radius: max(calc(var(--R) * 1px / 2), calc((var(--R) - var(--b) - var(--p)) * 1px)); }
+.r-in--full {
+  --d: calc(var(--b) + var(--p));
+  --t: clamp(0, calc((var(--d) - var(--R) / 2) / (var(--R) * 1.5)), 1);
+  border-radius: calc((var(--R) - min(var(--d), var(--R) / 2)) * 1px + (var(--own) - var(--R) / 2) * var(--t) * 1px);
+}
 /* Inicio es la página más directa: sus secciones van un poco más juntas que en las otras dos (V4.4) */
 .pg-inicio { --sec-y: clamp(44px, 5vw, 68px); }
 /* Inicio: ajuste suave del desplazamiento (V4.4.1). «proximity» solo acomoda la vista cuando se llega cerca del comienzo
@@ -88,7 +102,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .btn-main--ink { background: var(--ink); color: var(--cream); }
 .btn-main--ink:hover { background: var(--azul); }
 .btn-main--ink .btn-main__ico { background: rgba(255, 255, 255, 0.16); }
-.btn-main--azul { background: var(--azul); color: #fff; border: 2px solid var(--verde); }
+.btn-main--azul { --b: 2; background: var(--azul); color: #fff; border: calc(var(--b) * 1px) solid var(--verde); }
 .btn-main--azul:hover { background: #323c85; }
 .btn-main--azul .btn-main__ico { background: var(--verde); color: var(--ink); }
 .btn-main--cream { background: var(--cream); color: var(--ink); }

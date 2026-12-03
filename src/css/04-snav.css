@@ -3,13 +3,16 @@
    Escritorio: cápsula vertical a la derecha.
    Celular (≤700px): botón de menú + botón de subir, con panel que se expande.
    ========================================================== */
+/* Radios concéntricos (01-layout.css): cápsula de 36 px (R = 18) y botones de 28 px, que sobresalen 1 px del relleno
+   de 4 px: la separación real hasta el indicador y los enlaces (.r-in) es (36 − 2·1 − 28) / 2 = 3. */
 .snav {
+  --R: 18; --b: 1; --p: 3;
   position: fixed; z-index: 60; right: clamp(8px, 1.4vw, 20px); top: 50%;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   width: 36px; padding: 4px;
   background: rgba(243, 240, 232, 0.95);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid rgba(15, 16, 25, 0.16); border-radius: 999px;
+  border: calc(var(--b) * 1px) solid rgba(15, 16, 25, 0.16); border-radius: calc(var(--R) * 1px);
   box-shadow: 0 10px 28px rgba(15, 16, 25, 0.3);
   visibility: hidden; opacity: 0; transform: translate(12px, -50%);
   transition: opacity 0.35s, transform 0.35s, visibility 0s linear 0.35s;
@@ -36,13 +39,13 @@
 
 .snav-list { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 28px; }
 .snav-ind {
-  position: absolute; left: 0; top: 0; width: 28px; height: 26px; border-radius: 999px; pointer-events: none; z-index: 0;
+  position: absolute; left: 0; top: 0; width: 28px; height: 26px; pointer-events: none; z-index: 0;
   background: var(--verde); opacity: 0;
   transition: top 0.5s var(--ease), height 0.5s var(--ease), opacity 0.3s;
 }
 .snav-list a {
   position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
-  width: 28px; height: 26px; overflow: hidden; border-radius: 999px; color: var(--ink);
+  width: 28px; height: 26px; overflow: hidden; color: var(--ink);
   transition: height 0.5s var(--ease), color 0.3s;
 }
 .snav-list a::before {
@@ -73,10 +76,12 @@
   }
   .snav-top svg { width: 20px; height: 20px; }
   .snav-tog { display: grid; }
+  /* el panel es el contenedor en celular: el indicador y los enlaces (.r-in) toman de aquí su radio */
   .snav-list {
-    display: flex; align-items: stretch; gap: 2px; width: auto; min-width: 176px; padding: 6px;
-    background: rgba(243, 240, 232, 0.97); border: 1px solid rgba(15, 16, 25, 0.16);
-    border-radius: 22px; box-shadow: 0 10px 28px rgba(15, 16, 25, 0.3);
+    --R: 22; --b: 1; --p: 6;
+    display: flex; align-items: stretch; gap: 2px; width: auto; min-width: 176px; padding: calc(var(--p) * 1px);
+    background: rgba(243, 240, 232, 0.97); border: calc(var(--b) * 1px) solid rgba(15, 16, 25, 0.16);
+    border-radius: calc(var(--R) * 1px); box-shadow: 0 10px 28px rgba(15, 16, 25, 0.3);
     transform-origin: 100% 100%; transform: scale(0.25); opacity: 0; visibility: hidden; pointer-events: none;
     transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.28s;
   }
@@ -84,7 +89,7 @@
     transform: scale(1); opacity: 1; visibility: visible; pointer-events: auto;
     transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.12), opacity 0.25s ease, visibility 0s;
   }
-  .snav-ind { left: 6px; right: 6px; width: auto; height: 44px; }
+  .snav-ind { left: calc(var(--p) * 1px); right: calc(var(--p) * 1px); width: auto; height: 44px; }
   .snav-list a, .snav-list a[aria-current='true'] { width: auto; height: 44px; justify-content: flex-start; padding: 0 16px; }
   .snav-list a::before { position: static; flex: 0 0 auto; margin: 0 12px 0 0; }
   .snav-list a:hover::before { transform: none; }

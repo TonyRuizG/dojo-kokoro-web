@@ -129,11 +129,11 @@ function valores() {
 function snavHtml(items) {
   if (!items || !items.length) return '';
   const links = items
-    .map((n) => `<a href="#${n.id}" data-id="${n.id}" title="${esc(n.title || n.label)}" aria-current="false"><span class="lb">${esc(n.label)}</span></a>`)
+    .map((n) => `<a class="r-in" href="#${n.id}" data-id="${n.id}" title="${esc(n.title || n.label)}" aria-current="false"><span class="lb">${esc(n.label)}</span></a>`)
     .join('\n');
   return `<aside class="snav" aria-label="Acceso rápido a las secciones de la página" data-snav>
 <nav id="snav-list" class="snav-list" aria-label="Secciones de la página">
-<span class="snav-ind" aria-hidden="true"></span>
+<span class="snav-ind r-in" aria-hidden="true"></span>
 ${links}
 </nav>
 <button class="snav-tog" type="button" aria-expanded="false" aria-controls="snav-list" aria-label="Mostrar u ocultar las secciones"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line class="tl1" x1="5" y1="7" x2="19" y2="7"/><line class="tl2" x1="5" y1="12" x2="19" y2="12"/><line class="tl3" x1="5" y1="17" x2="19" y2="17"/></svg></button>
