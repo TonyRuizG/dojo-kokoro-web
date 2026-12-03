@@ -91,3 +91,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ticker__track { animation: none; }
 }
+/* El título de la portada se revela línea por línea con una máscara (en lugar de subir con fundido) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title.rise { animation: none; }
+  .hero__title .t1, .hero__title .t2 { animation: reveal var(--dur-intro) var(--ease-out) 0.22s backwards; }
+  .hero__title .t2 { animation-delay: 0.36s; }
+}

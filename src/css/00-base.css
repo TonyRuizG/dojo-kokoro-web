@@ -42,7 +42,13 @@
   --f-hd: 'Oswald', 'Roboto Condensed', 'Arial Narrow', Impact, sans-serif;
   --f-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 
-  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* Movimiento (4.4.3): lo frecuente (hover, presión, foco) casi instantáneo; lo poco frecuente, más rico.
+     Con movimiento reducido todas valen 0 (abajo). */
+  --dur-fast: 120ms;    /* hover, presión, foco y cambios de color */
+  --dur-base: 200ms;    /* abrir, cerrar, indicadores y cambios de estado */
+  --dur-slow: 400ms;    /* menú, paneles y movimientos largos */
+  --dur-intro: 900ms;   /* entrada de la portada: una vez por página */
+  --ease-out: cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -85,13 +91,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .skip {
   position: fixed; left: 12px; top: -80px; z-index: 100;
   padding: 12px 18px; background: var(--cream); color: var(--ink);
-  font-size: 13px; font-weight: 700; transition: top 0.2s;
+  font-size: 13px; font-weight: 700; transition: top var(--dur-fast);
 }
 .skip:focus { top: 12px; }
 
 /* Animación de entrada del hero */
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise { animation: rise var(--dur-intro) var(--ease-out) both; }
+/* Revelado con máscara (títulos): se abre de izquierda a derecha. La máscara sobresale 0,2 em para no recortar acentos. */
+@keyframes reveal { from { clip-path: inset(-0.2em 100% -0.2em -0.2em); } to { clip-path: inset(-0.2em); } }
 .d1 { animation-delay: 0.1s; }
 .d2 { animation-delay: 0.22s; }
 .d3 { animation-delay: 0.36s; }
@@ -100,10 +108,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Transición suave entre páginas: fundido de entrada al cargar y de salida al navegar
    (la salida la dispara site.js; con movimiento reducido no se aplica) */
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
-html.js body { animation: page-in 0.45s ease both; }
-html.leaving body { opacity: 0; transition: opacity 0.2s ease; }
+html.js body { animation: page-in var(--dur-base) var(--ease-out) both; }
+html.leaving body { opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 
 @media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-intro: 0ms; }
   html { scroll-behavior: auto; }
   .rise { animation: none; }
   html.js body { animation: none; }

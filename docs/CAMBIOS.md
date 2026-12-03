@@ -1,6 +1,6 @@
 # Resumen de cambios
 
-**Versión actual: 4.4.2** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
+**Versión actual: 4.4.3** (la 4.0 fue la identidad visual oficial, cuarta gran actualización visual). Los paquetes siguientes se numeran 4.1, 4.2… y cada uno se entrega como `dojo-kokoro-web-v4.X.zip`. Las secciones 1 a 14 cuentan la historia hasta la 3.5 (la paleta roja que se menciona ahí ya no está vigente).
 
 Punto de partida: la página única de Dojo Kokoro (versión 15, un solo archivo HTML empaquetado).
 Resultado: un sitio de tres páginas, organizado y listo para publicar. La versión original está intacta en `respaldo-original/`.
@@ -261,3 +261,23 @@ Cuando un elemento redondeado está dentro de otro, sus curvas comparten el cent
 
 - **Sin otros cambios:** colores, textos y medidas siguen igual. La comparación píxel por píxel con la 4.4.1 solo encuentra diferencias en las esquinas de la flecha y en el indicador del panel; las zonas de las fotos de los senseis también varían al comparar una misma versión consigo misma.
 - **Verificación:** compilación y revisor del sitio sin errores; pruebas `final`, `valores` y `layout` sin fallas; `contraste` solo con los avisos de siempre del encabezado transparente.
+
+## 22. Versión 4.4.3 — Movimiento y usabilidad (diez principios)
+
+Revisión del sitio con diez principios de interfaz. No se rediseñó nada: cambian el movimiento, las respuestas al tocar y la comodidad de uso, dentro del mismo aspecto. Con movimiento reducido todo queda instantáneo.
+
+| Principio | Qué cambió | Qué no y por qué |
+|---|---|---|
+| 8. Ley de Fitts (zonas de 44 px) | Enlaces del pie, redes del encabezado, «Ver el Dojo Kun», Instagram del equipo de kata, enlaces de «Respaldo» y el número de WhatsApp: un área invisible amplía la zona que se toca a 44 × 44 px sin cambiar su aspecto. En tabletas y pantallas táctiles, la barra lateral usa el botón con panel del celular (botones de 44 px). | Con mouse, la cápsula de puntos de la computadora sigue igual (28 px, por encima del mínimo de 24 px para cursor). Sin barra fija abajo para el pulgar: sería un rediseño. |
+| 9. Ley de Hick | Nada: el menú principal tiene 3 opciones y cada sección tiene a lo sumo un botón principal verde. | Ya cumplía. |
+| 10. Umbral de Doherty | Respuesta inmediata al presionar botones (se hunden un poco). La salida entre páginas espera 120 ms en lugar de 190 y la entrada dura 200 ms en lugar de 450. | Las imágenes de contenido ya tienen medidas y carga diferida; no hay contenido que cargue después, así que no hacen falta esqueletos ni indicadores de carga. |
+| 1. Pausa para confirmar | Al enviar el formulario, la flecha del botón pasa a ✓ durante 1,4 s junto al mensaje de estado de siempre. Si WhatsApp abre otra pestaña, los 1,4 s se cuentan al volver. | El texto del botón no cambia. |
+| 2. Ampliar el mismo elemento | Las respuestas de «Preguntas» crecen desde su pregunta (en navegadores que animan la altura de `<details>`; en los demás se abren como antes). | Los cinturones ya se ampliaban por dentro. Los valores siguen con su ventana flotante: pasarlos a ampliación dentro de la tarjeta cambiaría la maquetación aprobada. |
+| 7. Frecuencia de uso | Variables de duración en `src/css/00-base.css`: `--dur-fast` (120 ms: hover, presión, foco, colores), `--dur-base` (200 ms: abrir, cerrar, indicadores), `--dur-slow` (400 ms: menú, paneles), `--dur-intro` (900 ms: entrada de la portada) y la curva `--ease-out` (antes `--ease`). Todas las transiciones las usan. | Quedan con número fijo solo el pulso de «¡Primera Clase Gratis!» (3,6 s), la cinta de la portada y los escalonados de entrada de la portada. |
+| 3. Íconos con fundido y desenfoque | La flecha y la ✓ del formulario se cruzan con fundido, escala (0,25 → 1) y desenfoque (4 px → 0) en 200 ms. Clase reutilizable `.ico-swap`. | Los botones de menú y de «+» ya se transforman con su propia animación. |
+| 4. Rebote en el borde | Nada. | El sitio no tiene nada que se arrastre ni carruseles propios; el rebote al final de la página ya lo pone el sistema donde existe (iPhone, Mac). |
+| 5. Revelado con máscara | El título de la portada aparece línea por línea con una máscara que se abre de izquierda a derecha. Los títulos de sección se revelan igual mientras entran en pantalla (solo navegadores que ligan animaciones al desplazamiento; en los demás se ven como siempre). | — |
+| 6. Dirigir la atención | Con el menú del celular o el panel de secciones abiertos, el resto de la página se atenúa y tocar fuera los cierra. Con un valor o un cinturón abierto, las demás tarjetas se atenúan. | — |
+
+- **Arreglo de paso:** en Inicio, el acomodo suave del desplazamiento ahora también se apaga mientras se presiona el botón del formulario. Antes volvía en el mismo instante en que el campo perdía el foco y, a veces, la página saltaba bajo el cursor y el clic se perdía (la prueba `final` lo encontró de forma intermitente).
+- **Verificación:** compilación y revisor del sitio sin errores; pruebas `final` (3 corridas), `valores` y `layout` sin fallas; `contraste` igual que en la 4.4.2 (los avisos de siempre del encabezado transparente). Comparación píxel por píxel con la 4.4.2 y movimiento reducido: sin cambios de aspecto en reposo, salvo el atenuado nuevo con el panel de secciones abierto (las zonas de las fotos de los senseis varían también al comparar una versión consigo misma). Prueba de comportamiento aparte para la ✓, el atenuado, la barra táctil, la ampliación de las preguntas y el movimiento reducido: 25 de 25.
