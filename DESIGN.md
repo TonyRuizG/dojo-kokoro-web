@@ -1,6 +1,6 @@
 # Kokoro Web · Sistema de diseño
 
-> **Estado:** borrador 3 para revisión de Anthony y Zhad (Kokoro Web 4.5). Describe la identidad visual Kokoro 4.0 tal como está implementada en la versión 4.4.4. No crea reglas nuevas.
+> **Estado:** contenido aprobado por Anthony, con asesoría de Zhad (Kokoro Web 4.5). Describe la identidad visual Kokoro 4.0 tal como está implementada en la versión 4.4.4. No crea reglas nuevas.
 >
 > **Autoridad:** `CLAUDE.md` manda en contenido, privacidad, operación y publicación. Si este documento contradice al código, se corrige el documento.
 >
