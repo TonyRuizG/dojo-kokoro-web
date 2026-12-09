@@ -2,7 +2,7 @@
 
 Sitio estático del dojo (Santa Bárbara de Heredia, Costa Rica). Dueño: Anthony Ruiz («Tony» o «Keko»), sensei y organizador del dojo.
 Dominio oficial (desde la 4.4.4): https://dojokokoro.com (Cloudflare Registrar y Workers; `www` redirige con 301 al dominio sin `www`). Sale de `src/site.json` → `url`, de donde se generan canonical, Open Graph, datos estructurados, sitemap y robots.txt.
-La dirección técnica del Worker (https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev) sigue activa: no la quites. La configuración de Cloudflare (dominio, DNS, redirecciones, despliegues) se maneja desde el panel, no desde el código.
+La dirección técnica del Worker (https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev) sigue activa: no la quites. El dominio, DNS, redirecciones y los comandos de compilación y despliegue se manejan desde el panel de Cloudflare. La configuración del Worker (nombre, fecha de compatibilidad, carpeta `dist`, `not_found_handling: "404-page"` y `html_handling: "auto-trailing-slash"`) vive en `wrangler.jsonc`: no agregues ahí `routes` ni dominios (sin `routes`, `workers.dev` sigue activo) y mantén `name` igual al del Worker en el panel.
 
 ## Cómo trabajar con Tony
 - Responde en español, con tono cálido, claro y breve. Explica sin jerga qué cambiaste y cómo verlo.
