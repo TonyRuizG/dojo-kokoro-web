@@ -38,6 +38,7 @@ Es un sitio estático de tres páginas, sin dependencias, sin base de datos y si
 dojo-kokoro-web/
 ├── build.mjs                      Generador del sitio
 ├── package.json                   Atajos: npm run build / start / revisar
+├── wrangler.jsonc                 Configuración del Worker de Cloudflare (carpeta dist y página 404)
 ├── netlify.toml · vercel.json     Configuración opcional para Netlify o Vercel
 ├── src/                           ← AQUÍ SE EDITA TODO
 │   ├── site.json                  URL, teléfono, redes, mapas, mensajes de WhatsApp, avisos internos
@@ -104,12 +105,21 @@ El flujo es: **cambias archivos en `src/` → los subes a GitHub (`main`) → Cl
 
 1. **Subir los cambios.** Con Git: `git add . && git commit -m "Describe el cambio" && git push`. Desde la web de GitHub: *Add file → Upload files* y confirma el commit en `main`. (La web **no sube archivos ni carpetas ocultas** como `.gitignore`, y **no borra** archivos que ya no existan: si eliminaste algo, bórralo también en GitHub.)
 2. **Cloudflare publica solo.** El proyecto de Cloudflare Workers está conectado al repositorio y se actualiza con cada commit en `main`.
-3. **Configuración que debe tener el proyecto en el panel de Cloudflare** (compárala con la tuya; este repositorio no incluye `wrangler.toml` a propósito, para no pisar la configuración del panel):
-   - Comando de compilación: `node build.mjs`
-   - Carpeta de archivos estáticos: `dist`
+3. **Configuración del Worker: `wrangler.jsonc`.** El archivo versionado de la raíz define el Worker que publica Wrangler:
+   - `name`: `dojo-kokoro-web` (debe coincidir con el nombre del Worker en el panel).
+   - `compatibility_date`: fecha de compatibilidad fija.
+   - `assets.directory`: `./dist`, la carpeta que genera `npm run build`.
+   - `assets.not_found_handling`: `404-page`. Una ruta inexistente recibe `404.html` con código 404.
+   - `assets.html_handling`: `auto-trailing-slash`. `/nuestro-dojo` redirige a `/nuestro-dojo/`.
+   - `observability`: registros del Worker activados.
+
+   El archivo no declara rutas ni dominios: el dominio propio se maneja en el panel, y sin `routes` Wrangler mantiene activa la dirección de `workers.dev`.
+4. **Configuración en el panel de Cloudflare** (*Settings → Build*):
+   - Comando de compilación: `npm run build`
+   - Comando de despliegue: `npx wrangler deploy` (lee `wrangler.jsonc`)
+   - Carpeta raíz: `/`
    - Versión de Node: 18 o superior (por ejemplo variable `NODE_VERSION=20`).
-   - Si tu panel usa un archivo de Wrangler, un ejemplo mínimo sería `{ "name": "dojo-kokoro-web", "compatibility_date": "2025-01-01", "assets": { "directory": "./dist" } }`.
-4. **Comprobar.** Abre el sitio, recarga con `Ctrl+Shift+R` y revisa las tres rutas (`/`, `/nuestro-dojo/`, `/programa-educativo/`), el formulario y los botones de WhatsApp.
+5. **Comprobar.** Abre el sitio, recarga con `Ctrl+Shift+R` y revisa las tres rutas (`/`, `/nuestro-dojo/`, `/programa-educativo/`), una ruta inexistente (debe mostrar la página 404), el formulario y los botones de WhatsApp.
 
 ### Dirección del sitio y dominio propio
 

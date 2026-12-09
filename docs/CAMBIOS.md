@@ -294,3 +294,21 @@ Actualización técnica de dominio y SEO. No cambia nada visible: diseño, texto
 - **Nombre para redes:** `og:site_name` pasa de «Dojo Kokoro» a «Dojo Kokoro Costa Rica» (`src/site.json` → `name`, que solo se usa ahí). Títulos, descripciones y datos institucionales del JSON-LD quedan como estaban.
 - **Sin cambios:** reglas de `robots.txt`, enlaces internos (ya eran relativos), página 404 (sigue con `noindex` y con su canonical hacia Inicio, como antes), `netlify.toml` y `vercel.json`. La dirección técnica de `workers.dev` sigue funcionando.
 - **Documentación:** `CLAUDE.md`, `README.md` y `docs/PENDIENTES.md` (el dominio propio deja de estar pendiente). La mención de `workers.dev` en la sección 9 de este archivo se conserva como historia.
+
+## 24. Kokoro Web 4.5 — Página 404 en producción (configuración de Wrangler)
+
+Corrección técnica de publicación. No cambia nada visible en las páginas existentes: diseño, textos, rutas y formulario siguen igual.
+
+- **Problema:** en producción, una ruta inexistente respondía con código 404 pero sin contenido (página en blanco). `404.html` sí se generaba y se publicaba, pero Cloudflare no lo usaba: sin un archivo de configuración, `not_found_handling` quedaba con su valor por defecto (`"none"`).
+- **Corrección:** nuevo archivo `wrangler.jsonc` en la raíz, con:
+  - `name`: `dojo-kokoro-web`;
+  - `compatibility_date` fija;
+  - `observability` activado;
+  - `assets.directory`: `./dist`;
+  - `assets.not_found_handling`: `"404-page"`, para que una ruta inexistente reciba `404.html` con código 404;
+  - `assets.html_handling`: `"auto-trailing-slash"`, el comportamiento que ya tenía el sitio.
+- **Sin cambios:**
+  - comandos de compilación (`npm run build`) y despliegue (`npx wrangler deploy`);
+  - `package.json`, `build.mjs`, `src/` y la página 404 en sí;
+  - redirecciones a la barra final, dominio propio (se sigue manejando en el panel; el archivo no declara rutas) y dirección de `workers.dev`.
+- **Documentación:** `README.md` (sección de publicación y estructura) y `CLAUDE.md`.
