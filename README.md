@@ -9,7 +9,7 @@ Es un sitio estático de tres páginas, sin dependencias, sin base de datos y si
 | Página | Ruta | Para qué sirve |
 |---|---|---|
 | Inicio | `/` | Portada, filosofía y beneficios, senseis (resumen), horarios y ubicación, preguntas frecuentes, accesos a las otras páginas y formulario que continúa por WhatsApp. |
-| Nuestro dojo | `/nuestro-dojo/` | Historia, misión y visión, ocho valores, Dojo Kun, senseis, metodología (Kihon, Kata, Bunkai, Kumite), criterios de evaluación, desarrollo deportivo, logros (o «Construye una historia con nosotros»), respaldo institucional y galería (o «Próximamente»). |
+| Nuestro dojo | `/nuestro-dojo/` | Historia, misión y visión, ocho valores, Dojo Kun, senseis, metodología (Kihon, Kata, Bunkai, Kumite), criterios de evaluación, cinturones y su significado, desarrollo deportivo, logros (o «Construye una historia con nosotros»), respaldo institucional y galería (o «Próximamente»). |
 | Programa educativo | `/programa-educativo/` | Propuesta de karate-do extracurricular para instituciones: objetivos, valores, metodología, niveles, condiciones, seguimiento y proceso de colaboración. |
 
 ## Contenido
@@ -141,8 +141,8 @@ El dominio está registrado en Cloudflare Registrar y conectado al Worker (*Sett
 | Misión y visión | `src/pages/nuestro-dojo.html` (`#mision`); ya no van en Inicio |
 | Los ocho valores | `src/data/valores.json` (**no cambiar los textos sin autorización**; los valores no llevan japonés a propósito) |
 | Historia del dojo | `src/pages/nuestro-dojo.html` (`#historia`) |
-| Criterios de evaluación | `src/pages/nuestro-dojo.html` (`#criterios`, después de los cinturones; textos aprobados, **no cambiarlos sin autorización**) |
-| Cinturones y su significado | `src/pages/nuestro-dojo.html` (`#significado-cinturones`, entre Criterios y Desarrollo deportivo: nombre, nombre japonés, frase breve y texto ampliado de cada cinturón). Los colores de las ilustraciones están en `src/css/00-base.css` (`--obi-*`) |
+| Criterios de evaluación | `src/pages/nuestro-dojo.html` (`#criterios`, sección independiente después de la progresión por cinturones de Metodología y antes de «Cinturones y su significado»; textos aprobados, **no cambiarlos sin autorización**) |
+| Cinturones y su significado | `src/pages/nuestro-dojo.html` (`#significado-cinturones`, sección independiente después de Criterios y antes de Desarrollo deportivo: nombre, nombre japonés, frase breve y texto ampliado de cada cinturón). Los colores de las ilustraciones están en `src/css/00-base.css` (`--obi-*`) |
 | Datos de los senseis (grado, trayectoria, especialidades) | `src/pages/nuestro-dojo.html` (`#senseis`, perfil completo) y el resumen de `src/pages/index.html` (`#senseis`: años de experiencia, grado y selección nacional). Cambiar los dos a la vez |
 | Programa educativo | `src/pages/programa-educativo.html` |
 | Logros | `src/data/logros.json` |
