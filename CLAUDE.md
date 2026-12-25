@@ -1,12 +1,10 @@
 # Dojo Kokoro Karate-Do Shotokan: sitio web (instrucciones para Claude)
 
-Sitio estático del dojo (Santa Bárbara de Heredia, Costa Rica). Dueño: Anthony Ruiz («Tony» o «Keko»), sensei y organizador del dojo.
+Sitio web estático de Dojo Kokoro Karate-Do Shotokan, dojo de Santa Bárbara de Heredia, Costa Rica. Esta guía reúne la arquitectura, los comandos, las reglas de publicación y las decisiones de contenido y diseño aprobadas para mantener el sitio.
 Dominio oficial (desde la 4.4.4): https://dojokokoro.com (Cloudflare Registrar y Workers; `www` redirige con 301 al dominio sin `www`). Sale de `src/site.json` → `url`, de donde se generan canonical, Open Graph, datos estructurados, sitemap y robots.txt.
 La dirección técnica del Worker (https://dojo-kokoro-web.anthony-ruiz-g22.workers.dev) sigue activa: no la quites. El dominio, DNS, redirecciones y los comandos de compilación y despliegue se manejan desde el panel de Cloudflare. La configuración del Worker (nombre, fecha de compatibilidad, carpeta `dist`, `not_found_handling: "404-page"` y `html_handling: "auto-trailing-slash"`) vive en `wrangler.jsonc`: no agregues ahí `routes` ni dominios (sin `routes`, `workers.dev` sigue activo) y mantén `name` igual al del Worker en el panel.
 
-## Cómo trabajar con Tony
-- Responde en español, con tono cálido, claro y breve. Explica sin jerga qué cambiaste y cómo verlo.
-- Tony se impacienta con el silencio: en tareas largas da avisos cortos de avance.
+## Criterios de trabajo y verificación
 - No inventes datos (logros, grados, títulos, fotos, fechas, datos institucionales). Si falta algo, pídelo y anótalo en `docs/PENDIENTES.md`.
 - No afirmes lo que no verificaste (sitio en vivo, celulares reales, tipografías reales).
 
@@ -19,22 +17,22 @@ La dirección técnica del Worker (https://dojo-kokoro-web.anthony-ruiz-g22.work
 
 ## Publicación
 - Cloudflare Workers Builds publica la rama `main` del repositorio TonyRuizG/dojo-kokoro-web: lo que llega a `main` se publica solo.
-- Prefiere trabajar en una rama y que Tony la fusione (pull request). Empuja directo a `main` solo si Tony lo pide.
+- Prefiere trabajar en ramas independientes y pull requests, que fusiona el responsable del proyecto. No publiques directamente en `main` sin autorización expresa del responsable del proyecto.
 - Para comprobar la compilación: `gh api repos/TonyRuizG/dojo-kokoro-web/commits/<sha>/check-runs` (si hay `gh`). Al leer el sitio publicado con herramientas web, pide `/index.html` o una ruta distinta: algunas herramientas guardan la página en caché unos 15 minutos.
 
 ## Versiones y entregas
 - La versión vigente está al inicio de `docs/CAMBIOS.md` («Versión actual: 4.x»). La cuarta interfaz es la 4.0 (identidad visual oficial); cada tanda de cambios sube el número (4.1, 4.2…).
 - Al terminar una tanda: sube «Versión actual», agrega una sección al final de `docs/CAMBIOS.md`, y ajusta `docs/PENDIENTES.md` y `README.md` si cambió algo.
-- Si Tony pide un zip, nómbralo `dojo-kokoro-web-v4.X.zip`, sin `dist/`, `dist-local/`, `respaldo-original/`, `node_modules/` ni `.git/`, y comprueba que no lleve datos privados.
+- Si el responsable del proyecto pide un zip, nómbralo `dojo-kokoro-web-v4.X.zip`, sin `dist/`, `dist-local/`, `respaldo-original/`, `node_modules/` ni `.git/`, y comprueba que no lleve datos privados.
 - Antes de publicar: `node build.mjs` y `node tools/revisar-sitio.mjs` sin errores. Si tocaste maquetación, formulario o valores, corre también `tools/pruebas/`.
 
-## Reglas de contenido (decisiones de Tony)
+## Reglas de contenido (decisiones aprobadas)
 Privacidad (el repositorio es PÚBLICO):
-- No publicar precios, tarifas, inversiones ni condiciones económicas, ni teléfonos o correos personales, ni el nombre legal completo (usar «Sensei Anthony Ruiz»). El único contacto público es el WhatsApp oficial +506 8514-5922 (`src/site.json`). Excepción aprobada por Tony (4.4.1): en «Respaldo» se enlazan los canales oficiales de ISKF Costa Rica (sitio y Facebook) y del CCDR de Santa Bárbara (correo institucional y Facebook), guardados en `src/site.json` → `respaldo`, para que cualquiera pueda verificar ese respaldo; `tools/revisar-sitio.mjs` solo acepta esos correos.
+- No publicar precios, tarifas, inversiones ni condiciones económicas, ni teléfonos o correos personales, ni el nombre legal completo (usar «Sensei Anthony Ruiz»). El único contacto público es el WhatsApp oficial +506 8514-5922 (`src/site.json`). Excepción aprobada (4.4.1): en «Respaldo» se enlazan los canales oficiales de ISKF Costa Rica (sitio y Facebook) y del CCDR de Santa Bárbara (correo institucional y Facebook), guardados en `src/site.json` → `respaldo`, para que cualquiera pueda verificar ese respaldo; `tools/revisar-sitio.mjs` solo acepta esos correos.
 - Tampoco se publican mensualidades, matrículas, descuentos, becas, promociones ni diferencias de costo entre sedes, ni preguntas frecuentes o campos de formulario sobre dinero: las condiciones se conversan con cada persona. Lo único económico que se publica es que la primera clase es gratis.
-- No publicar fechas de apertura o inauguración que Tony no haya confirmado, ni cuentas regresivas o campañas de lanzamiento. La sede Sta. Bárbara Centro sigue como «PRÓXIMAMENTE».
-- `respaldo-original/` es PRIVADO (versión original, presentación comercial, lista de datos prohibidos). Está en `.gitignore`, vive solo en la computadora de Tony y no se sube nunca. Si existe, `tools/revisar-sitio.mjs` la usa para buscar fugas.
-- No usar contenido del sitio de ISKF Costa Rica. Solo logos entregados por Tony (ISKF Costa Rica en rojo y CCDR; ya tiene aprobación de ambos).
+- No publicar fechas de apertura o inauguración que el responsable del proyecto no haya confirmado, ni cuentas regresivas o campañas de lanzamiento. La sede Sta. Bárbara Centro sigue como «PRÓXIMAMENTE».
+- `respaldo-original/` es PRIVADO (material privado y lista de datos prohibidos). Está en `.gitignore`, vive solo en la computadora del responsable del proyecto y no se sube nunca. Si existe, `tools/revisar-sitio.mjs` la usa para buscar fugas.
+- No usar contenido del sitio de ISKF Costa Rica. Solo logos autorizados para el proyecto (ISKF Costa Rica en rojo y CCDR; ya tiene aprobación de ambos).
 - Sin estadísticas tipo «20+ alumnos».
 
 Contenido aprobado:
@@ -46,7 +44,7 @@ Contenido aprobado:
 - Logros: por ahora ninguno publicado; la sección dice «Construye una historia con nosotros».
 - Galería: «PRÓXIMAMENTE» hasta tener fotos reales (con permiso de los padres si salen menores).
 - Camino deportivo: Iniciación → Formación → Competencia → Alto rendimiento, sin prometer selección ni clasificación.
-- Cinturones y su significado (Nuestro dojo, `#significado-cinturones`, desde la 4.4.1): entre Criterios y Desarrollo deportivo, fondo azul noche y ocho tarjetas marfil (Blanco, Amarillo, Naranja, Verde, Azul, Morado, Café y Negro) con nombre japonés y frase breve; al pasar el cursor, tocar o usar el teclado, la tarjeta se amplía por dentro (no es ventana flotante). Textos aprobados por Tony: morado tiene 2 niveles, café 3, y en negro empiezan los grados dan (Sho-dan, Ni-dan, San-dan…) sin afirmar cuántos hay en total. No usar cinturones como divisores decorativos entre secciones (idea descartada).
+- Cinturones y su significado (Nuestro dojo, `#significado-cinturones`, desde la 4.4.1): entre Criterios y Desarrollo deportivo, fondo azul noche y ocho tarjetas marfil (Blanco, Amarillo, Naranja, Verde, Azul, Morado, Café y Negro) con nombre japonés y frase breve; al pasar el cursor, tocar o usar el teclado, la tarjeta se amplía por dentro (no es ventana flotante). Textos aprobados: morado tiene 2 niveles, café 3, y en negro empiezan los grados dan (Sho-dan, Ni-dan, San-dan…) sin afirmar cuántos hay en total. No usar cinturones como divisores decorativos entre secciones (idea descartada).
 - Criterios de evaluación (Nuestro dojo, `#criterios`, justo después de los cinturones): cuatro tarjetas (Kihon, Kata, Kumite, Espíritu y actitud) y el cierre «Los exámenes reflejan el progreso, no la perfección.», con textos textuales aprobados. Sin kanji ni requisitos por cinturón: es una explicación general, no un reglamento de exámenes.
 - Programa educativo: sin precios; las condiciones se acuerdan con cada institución.
 - Ubicación: «Sede Birrí» (Salón Comunal de ADI Birrí) y «Sede Sta. Bárbara Centro: PRÓXIMAMENTE». Botones de Google Maps y Waze, sin mapa incrustado. Desde la 4.4 es una tarjeta (`#ubicacion`) dentro del bloque de horarios de Inicio.
