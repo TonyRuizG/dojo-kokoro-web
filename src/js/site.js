@@ -420,7 +420,39 @@
     } else window.addEventListener('resize', all);
   })();
 
-  /* ---------- 7. Transición entre páginas ---------- */
+  /* ---------- 7. Cinta de lemas (Inicio) ----------
+     Se pausa sola mientras el cursor o el foco del teclado están en ella; el botón fija la pausa.
+     La pausa manual solo la quita el botón. «Reanudar» vence a la pausa automática hasta que cursor y foco
+     salen de la cinta; al volver a entrar, la pausa automática vuelve. No se guarda entre cargas.
+     Sin site.js la cinta queda quieta (is-ready); con «reducir movimiento» no se mueve ni muestra el botón (CSS). */
+  (function ticker() {
+    var t = doc.querySelector('[data-ticker]');
+    var b = t && t.querySelector('.ticker__btn');
+    if (!b) return;
+    var manual = false, resumed = false, hover = false;
+    // el foco se calcula, no se guarda: no queda obsoleto si el botón desaparece sin aviso
+    function keyFocus() {
+      var a = doc.activeElement;
+      if (!a || !t.contains(a)) return false;
+      try { return a.matches(':focus-visible'); } catch (err) { return true; }   // sin soporte: se pausa
+    }
+    function render() {
+      t.classList.toggle('is-still', manual || (!resumed && (hover || keyFocus())));
+      b.setAttribute('aria-pressed', manual ? 'true' : 'false');
+    }
+    function release() { if (!hover && !keyFocus()) resumed = false; render(); }
+    b.addEventListener('click', function () { manual = !manual; resumed = !manual; render(); });
+    t.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { hover = true; render(); } });
+    t.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { hover = false; release(); } });
+    t.addEventListener('focusin', render);
+    t.addEventListener('focusout', function () { setTimeout(release, 0); });   // cuando el foco ya se movió
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', release); else if (mq.addListener) mq.addListener(release); }
+    t.classList.add('is-ready');
+    render();
+  })();
+
+  /* ---------- 8. Transición entre páginas ---------- */
   (function pageFade() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     var root = doc.documentElement;

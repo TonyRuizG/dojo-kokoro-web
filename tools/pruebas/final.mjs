@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-// Prueba completa en navegador: rutas, enlaces, WhatsApp, formulario, menú móvil, preguntas frecuentes, consola sin errores.
+// Prueba completa en navegador: rutas, enlaces, WhatsApp, formulario, menú móvil, preguntas frecuentes, cinta de lemas, consola sin errores.
 // Uso: node build.mjs && node tools/pruebas/final.mjs   (requiere: npm i --no-save playwright && npx playwright install chromium)
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SP = process.env.CAPTURAS || `${tmpdir()}/kokoro-capturas`;
@@ -171,6 +171,176 @@ for (const path of ['/', '/nuestro-dojo/', '/programa-educativo/', '/ruta-que-no
   await Promise.all([pg.waitForURL('**/nuestro-dojo/', { timeout: 5000 }).catch(() => {}), pg.locator('.mnav a', { hasText: /nuestro dojo/i }).first().click()]);
   ck('menú móvil: navega a Nuestro dojo', pg.url().endsWith('/nuestro-dojo/'), pg.url());
   await ctx.close();
+}
+
+// ---------------- Cinta de lemas: pausa automática (cursor, foco de teclado) y manual (botón) ----------------
+// P1–P17. Cada paso comprueba además que is-still coincide con la pausa real y que «presionado» implica pausa.
+{
+  const CSS = 'html{scroll-behavior:auto!important;scroll-snap-type:none!important} html.js body{animation:none!important}';
+  const IMG = '- img "Disciplina, respeto, constancia, corazón"';
+  const read = (pg) => pg.evaluate(() => {
+    const t = document.querySelector('[data-ticker]'), tr = t.querySelector('.ticker__track'), bt = t.querySelector('.ticker__btn');
+    const cs = getComputedStyle(tr), a = document.activeElement;
+    return { ready: t.classList.contains('is-ready'), still: t.classList.contains('is-still'), anim: cs.animationName,
+      play: cs.animationName === 'none' ? 'quieta' : cs.animationPlayState, pressed: bt.getAttribute('aria-pressed'),
+      btn: getComputedStyle(bt).display, x: new DOMMatrix(cs.transform).m41, enBoton: a === bt, fv: a === bt && a.matches(':focus-visible') };
+  });
+  const open = async (opts, prep) => {
+    const ctx = await b.newContext(opts); if (prep) await prep(ctx);
+    const pg = await ctx.newPage(); watch(pg, 'cinta');
+    await pg.goto(B + '/', { waitUntil: 'load' });
+    if (opts.javaScriptEnabled !== false) await pg.addStyleTag({ content: CSS });   // sin JavaScript, addStyleTag no termina
+    await pg.evaluate(() => document.querySelector('[data-ticker]').scrollIntoView({ block: 'center' }));
+    await pg.waitForTimeout(200);
+    return { ctx, pg };
+  };
+  const band = (pg) => pg.locator('.ticker__view').boundingBox();
+  const into = async (pg) => { const r = await band(pg); await pg.mouse.move(r.x + 120, r.y + r.height / 2); };
+  const out = async (pg) => { const r = await band(pg); await pg.mouse.move(r.x + 120, r.y > 200 ? r.y - 100 : r.y + r.height + 100); };
+  const toBtn = async (pg) => { await pg.evaluate(() => document.querySelector('.hero__go').focus({ preventScroll: true })); await pg.keyboard.press('Tab'); };
+  const step = async (pg, tag, label, act, play, pressed) => {
+    await act(); await pg.waitForTimeout(150);
+    const s = await read(pg);
+    const inv = s.anim === 'none' || (s.still === (s.play === 'paused') && (s.pressed !== 'true' || s.play === 'paused'));
+    ck(`cinta ${tag}: ${label} → ${play}, presionado=${pressed}`, s.play === play && s.pressed === pressed && inv, `${s.play} presionado=${s.pressed} is-still=${s.still}`);
+    return s;
+  };
+
+  // Escritorio: P1, P13, P2–P5 (cursor), P6–P8 (teclado), P15 (orden de Tab), P14 (continuidad)
+  {
+    const { ctx, pg } = await open({ viewport: { width: 1440, height: 900 } });
+    const s = await read(pg);
+    const dim = await pg.evaluate(() => { const r = document.querySelector('.ticker__btn').getBoundingClientRect(); return { w: r.width, h: r.height, alto: document.querySelector('[data-ticker]').getBoundingClientRect().height }; });
+    ck('cinta P1: preparada, en marcha y sin presionar', s.ready && s.anim === 'tick' && s.play === 'running' && s.pressed === 'false' && s.btn === 'grid', JSON.stringify(s));
+    ck('cinta P1: botón de 44 × 44 px y banda de 61 px', dim.w === 44 && dim.h === 44 && dim.alto === 61, JSON.stringify(dim));
+    const a1 = (await pg.locator('.ticker__btn').ariaSnapshot()).trim();
+    ck('cinta P13: botón con nombre fijo, sin presionar', a1 === '- button "Pausar la cinta de lemas"', a1);
+    const img = (await pg.locator('.ticker__view').ariaSnapshot()).trim();
+    ck('cinta P13: la frase se expone una sola vez, como imagen', img === IMG, img);
+
+    const C = 'cursor';
+    await step(pg, C, 'P2 entra', () => into(pg), 'paused', 'false');
+    await step(pg, C, 'P2 sale', () => out(pg), 'running', 'false');
+    await step(pg, C, 'P3 entra', () => into(pg), 'paused', 'false');
+    const c1 = await step(pg, C, 'P3 clic en pausar', () => pg.click('.ticker__btn'), 'paused', 'true');
+    ck('cinta P5: el clic deja el foco en el botón sin :focus-visible', c1.enBoton && !c1.fv, JSON.stringify({ enBoton: c1.enBoton, fv: c1.fv }));
+    const a2 = (await pg.locator('.ticker__btn').ariaSnapshot()).trim();
+    ck('cinta P13: mismo nombre, presionado tras pausar', a2 === '- button "Pausar la cinta de lemas" [pressed]', a2);
+    await step(pg, C, 'P3 sale (la pausa manual se mantiene)', () => out(pg), 'paused', 'true');
+    await step(pg, C, 'P4 entra', () => into(pg), 'paused', 'true');
+    await step(pg, C, 'P4 clic en reanudar con el cursor dentro', () => pg.click('.ticker__btn'), 'running', 'false');
+    await step(pg, C, 'P5 sale (no queda pegada)', () => out(pg), 'running', 'false');
+    await step(pg, C, 'P4 vuelve a entrar (pausa automática)', () => into(pg), 'paused', 'false');
+    await step(pg, C, 'P4 sale', () => out(pg), 'running', 'false');
+
+    const K = 'teclado';
+    await pg.mouse.move(5, 5);   // fuera de la cinta durante los pasos de teclado
+    const k1 = await step(pg, K, 'P6 Tab llega al botón (pausa automática)', () => toBtn(pg), 'paused', 'false');
+    ck('cinta P6: foco de teclado en el botón, con :focus-visible', k1.enBoton && k1.fv, JSON.stringify({ enBoton: k1.enBoton, fv: k1.fv }));
+    await step(pg, K, 'P6 Enter (pausar)', () => pg.keyboard.press('Enter'), 'paused', 'true');
+    await step(pg, K, 'P6 Tab sale', () => pg.keyboard.press('Tab'), 'paused', 'true');
+    await step(pg, K, 'P6 Shift+Tab vuelve', () => pg.keyboard.press('Shift+Tab'), 'paused', 'true');
+    await step(pg, K, 'P6 Enter (reanudar) con el foco dentro', () => pg.keyboard.press('Enter'), 'running', 'false');
+    await step(pg, K, 'P7 el cursor entra y sale con el foco dentro', async () => { await into(pg); await pg.mouse.move(5, 5); }, 'running', 'false');
+    await step(pg, K, 'P6 Tab sale', () => pg.keyboard.press('Tab'), 'running', 'false');
+    await step(pg, K, 'P6 Shift+Tab vuelve a entrar (pausa automática)', () => pg.keyboard.press('Shift+Tab'), 'paused', 'false');
+    await step(pg, K, 'P8 Espacio (pausar)', () => pg.keyboard.press('Space'), 'paused', 'true');
+    await step(pg, K, 'P8 Espacio (reanudar)', () => pg.keyboard.press('Space'), 'running', 'false');
+
+    await toBtn(pg);
+    const o1 = await pg.evaluate(() => document.activeElement.matches('.ticker__btn'));
+    await pg.keyboard.press('Tab');
+    const o2 = await pg.evaluate(() => !!document.activeElement.closest('#filosofia'));
+    await pg.keyboard.press('Shift+Tab'); await pg.keyboard.press('Shift+Tab');
+    const o3 = await pg.evaluate(() => document.activeElement.matches('.hero__go'));
+    ck('cinta P15: orden de Tab «Ver horarios» → botón → Filosofía, y de vuelta', o1 && o2 && o3, JSON.stringify([o1, o2, o3]));
+
+    await pg.evaluate(() => document.querySelector('.hero__go').blur());
+    await pg.evaluate(() => document.querySelector('[data-ticker]').scrollIntoView({ block: 'center' }));
+    await pg.waitForTimeout(800);
+    await pg.click('.ticker__btn'); await pg.waitForTimeout(150);
+    const p1 = (await read(pg)).x; await pg.waitForTimeout(1000); const p2 = (await read(pg)).x;
+    await pg.click('.ticker__btn');
+    const r1 = (await read(pg)).x; await pg.waitForTimeout(500); const r2 = (await read(pg)).x;
+    ck('cinta P14: en pausa no se mueve', p1 < 0 && Math.abs(p2 - p1) < 0.5, `${p1.toFixed(1)} → ${p2.toFixed(1)}`);
+    ck('cinta P14: al reanudar sigue desde el mismo punto, sin salto', Math.abs(r1 - p2) < 15 && r2 < r1, `${p2.toFixed(1)} → ${r1.toFixed(1)} → ${r2.toFixed(1)}`);
+    await ctx.close();
+  }
+
+  // P16 (anillo de foco, medidas y barra lateral en seis anchos) y P17 (contraste del control)
+  for (const w of [360, 390, 768, 1024, 1280, 1440]) {
+    const { ctx, pg } = await open({ viewport: { width: w, height: 800 } });
+    await pg.evaluate(() => window.scrollBy(0, 1)); await pg.waitForTimeout(400);   // la barra lateral aparece al desplazarse
+    await toBtn(pg); await pg.waitForTimeout(150);
+    const g = await pg.evaluate(() => {
+      const t = document.querySelector('[data-ticker]').getBoundingClientRect(), bt = document.querySelector('.ticker__btn');
+      const r = bt.getBoundingClientRect(), cs = getComputedStyle(bt), ext = parseFloat(cs.outlineWidth) + parseFloat(cs.outlineOffset);
+      return { fv: bt.matches(':focus-visible'), ext, estilo: cs.outlineStyle, w: r.width, h: r.height, alto: t.height,
+        arriba: +(r.top - ext - t.top).toFixed(1), abajo: +(t.bottom - r.bottom - ext).toFixed(1), derecha: +(Math.min(t.right, innerWidth) - r.right - ext).toFixed(1),
+        pista: Math.round(document.querySelector('.ticker__view').getBoundingClientRect().width), hs: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    ck(`cinta P16 (${w} px): anillo de foco completo dentro de la banda`, g.fv && g.estilo !== 'none' && g.ext >= 5 && g.arriba >= 0 && g.abajo >= 0 && g.derecha >= 0, JSON.stringify(g));
+    ck(`cinta P16 (${w} px): botón 44 × 44, banda de 61 px, pista visible y sin scroll horizontal`, g.w === 44 && g.h === 44 && g.alto === 61 && g.pista > 200 && g.hs <= 0, JSON.stringify(g));
+    if (w > 700) {   // barra lateral en columna: no debe cruzarse con el botón ni con su anillo de foco
+      const sv = await pg.evaluate(() => { const s = document.querySelector('.snav'), r = s.getBoundingClientRect(), bt = document.querySelector('.ticker__btn').getBoundingClientRect(); return { visible: s.classList.contains('on'), libre: +(r.left - (bt.right + 6)).toFixed(1) }; });
+      ck(`cinta P16 (${w} px): la barra lateral no tapa el botón ni su anillo`, sv.visible && sv.libre >= 4, JSON.stringify(sv));
+    }
+    if (w === 1440) {
+      const c = await pg.evaluate(() => {
+        const rgb = (s) => s.match(/[\d.]+/g).map(Number);
+        const lum = ([r, g2, b2]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g2) + 0.0722 * f(b2); };
+        const ratio = (x, y) => { const p = lum(x), q = lum(y); return +((Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05)).toFixed(2); };
+        const over = (c2, bg) => { const al = c2.length > 3 ? c2[3] : 1; return [0, 1, 2].map((i) => c2[i] * al + bg[i] * (1 - al)); };
+        const bt = document.querySelector('.ticker__btn'), cs = getComputedStyle(bt), bg = rgb(getComputedStyle(document.querySelector('[data-ticker]')).backgroundColor);
+        return { icono: ratio(rgb(cs.color), bg), borde: ratio(over(rgb(cs.borderTopColor), bg), bg), foco: ratio(rgb(cs.outlineColor), bg) };
+      });
+      ck('cinta P17: contraste ≥ 3:1 del ícono, el borde y el anillo de foco', c.icono >= 3 && c.borde >= 3 && c.foco >= 3, JSON.stringify(c));
+    }
+    await ctx.close();
+  }
+
+  // P9: pantalla táctil (iPhone 13 emulado)
+  {
+    const { ctx, pg } = await open({ ...devices['iPhone 13'] });
+    const T = 'táctil';
+    await step(pg, T, 'P9 tocar la banda', async () => { const r = await band(pg); await pg.touchscreen.tap(r.x + 60, r.y + r.height / 2); }, 'running', 'false');
+    await step(pg, T, 'P9 tocar el botón', () => pg.tap('.ticker__btn'), 'paused', 'true');
+    await step(pg, T, 'P9 tocar el botón otra vez', () => pg.tap('.ticker__btn'), 'running', 'false');
+    await ctx.close();
+  }
+
+  // P10: movimiento reducido desde la carga
+  {
+    const { ctx, pg } = await open({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const s = await read(pg);
+    await toBtn(pg);
+    const next = await pg.evaluate(() => !!document.activeElement.closest('#filosofia'));
+    ck('cinta P10: con movimiento reducido queda quieta, sin botón y sin parada de Tab', s.ready && s.anim === 'none' && s.btn === 'none' && next, JSON.stringify({ ...s, next }));
+    await ctx.close();
+  }
+
+  // P11: la preferencia cambia con la página abierta y el foco en el botón, con y sin pausa manual previa
+  for (const manualPrevia of [false, true]) {
+    const { ctx, pg } = await open({ viewport: { width: 1440, height: 900 } });
+    const T = manualPrevia ? 'cambio en vivo con pausa manual' : 'cambio en vivo';
+    const p = manualPrevia ? 'true' : 'false';
+    await step(pg, T, 'P11 Tab al botón', () => toBtn(pg), 'paused', 'false');
+    if (manualPrevia) await step(pg, T, 'P11 Enter (pausar)', () => pg.keyboard.press('Enter'), 'paused', 'true');
+    const r1 = await step(pg, T, 'P11 se activa movimiento reducido', () => pg.emulateMedia({ reducedMotion: 'reduce' }), 'quieta', p);
+    ck(`cinta ${T}: P11 el botón se oculta y suelta el foco`, r1.btn === 'none' && !r1.enBoton, JSON.stringify(r1));
+    const r2 = await step(pg, T, 'P11 se desactiva movimiento reducido', () => pg.emulateMedia({ reducedMotion: 'no-preference' }), manualPrevia ? 'paused' : 'running', p);
+    ck(`cinta ${T}: P11 el botón reaparece`, r2.btn === 'grid', r2.btn);
+    await ctx.close();
+  }
+
+  // P12: sin JavaScript y con site.js bloqueado
+  for (const [tag, opts, prep] of [['sin JavaScript', { javaScriptEnabled: false }], ['sin site.js', {}, (c) => c.route('**/js/site.js*', (r) => r.abort())]]) {
+    const { ctx, pg } = await open({ viewport: { width: 1440, height: 900 }, ...opts }, prep);
+    const s = await read(pg);
+    const img = (await pg.locator('.ticker__view').ariaSnapshot()).trim();
+    ck(`cinta P12 (${tag}): quieta, sin botón y con la frase accesible`, !s.ready && s.anim === 'none' && s.btn === 'none' && img === IMG, JSON.stringify({ ...s, img }));
+    await ctx.close();
+  }
 }
 
 console.log('errores de consola/JS:', JSON.stringify(errs));
