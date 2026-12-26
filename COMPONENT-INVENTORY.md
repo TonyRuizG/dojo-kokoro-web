@@ -65,7 +65,7 @@ Los números de línea solo aparecen como orientación en el §14 y pueden cambi
 | Portada | Componente | Mixto: marcado compartido por CSS, con variantes; fondo compartido (`hero-bg.html`) | Todas | páginas, `hero-bg.html`, `03-hero.css` | 5.1 |
 | Datos de portada | Componente | Compartido por CSS | I, D, P | páginas, `03-hero.css` | 5.2 |
 | Sello | Decorativo | Específico | I | `index.html`, `03-hero.css` | 5.2 |
-| Cinta de lemas | Componente | Específico (parcial que solo usa Inicio) | I | `ticker.html`, `03-hero.css` | 5.3 |
+| Cinta de lemas | Componente | Específico (parcial que solo usa Inicio) | I | `ticker.html`, `03-hero.css`, `site.js` | 5.3 |
 | Frase | Componente | Específico | I | `index.html`, `05-sections.css` | 5.4 |
 | Llamados finales de página | Grupo (3) | Parecidos | I, D, P | páginas, `05`, `06`, `07` | 5.5 |
 | Botones | Componente | Compartido por CSS, con variantes | Todas | `01-layout.css`, `03-hero.css` | 6 |
@@ -226,9 +226,16 @@ Los números de línea solo aparecen como orientación en el §14 y pueden cambi
 ### 5.3 Cinta de lemas
 
 - **Origen:** específico. Es un parcial (`ticker.html`), pero solo lo usa Inicio.
-- **Implementación:** `.ticker`, `.ticker__track` y la animación `tick` (40 s).
-- **Accesibilidad:** `role="img"` con `aria-label`, así que los lectores de pantalla leen la frase una sola vez.
-- **Movimiento:** se detiene con «reducir movimiento».
+- **Implementación:** `.ticker` (gancho `data-ticker`), `.ticker__view` (recorta la pista), `.ticker__track`, la animación `tick` (40 s), el botón `.ticker__btn` y el módulo «Cinta de lemas» de `site.js`.
+- **Accesibilidad:** `role="img"` con `aria-label` en `.ticker__view`, así que los lectores de pantalla leen la frase una sola vez. El botón «Pausar la cinta de lemas» tiene nombre fijo y `aria-pressed`, que refleja solo la pausa manual. Mide 44 × 44 px y su foco es verde.
+- **Movimiento:**
+  - se pausa mientras el cursor (no en táctil) o el foco del teclado (`:focus-visible`) están en la cinta;
+  - el botón fija la pausa, y solo el botón la quita;
+  - «Reanudar» vence a la pausa automática hasta que el cursor y el foco salen; al volver a entrar, la pausa automática vuelve;
+  - no se guarda entre cargas;
+  - con «reducir movimiento» queda quieta y sin botón, también si la preferencia cambia con la página abierta;
+  - sin `site.js` queda quieta y sin botón (`.is-ready`).
+- **Posición del botón:** a la derecha, con el margen de la página; en pantallas con la barra lateral en columna, deja 8 px libres entre su anillo de foco y la barra.
 
 ### 5.4 Frase
 
@@ -542,7 +549,7 @@ Los patrones organizan los componentes; no son piezas visuales. Las reglas de es
 
 ## 13. Estados y conexiones con JavaScript
 
-`site.js` tiene siete módulos: Encabezado, Barra lateral flotante, Formulario de WhatsApp, Ocho valores, Cinturones, Título que nunca se corta y Transición entre páginas.
+`site.js` tiene ocho módulos: Encabezado, Barra lateral flotante, Formulario de WhatsApp, Ocho valores, Cinturones, Título que nunca se corta, Cinta de lemas y Transición entre páginas.
 
 **Clases de estado**
 
@@ -558,6 +565,8 @@ Los patrones organizan los componentes; no son piezas visuales. Las reglas de es
 | `.is-open` | `.valor`, `.obi` | Ocho valores, Cinturones | Tarjeta abierta | Estilos de abierto; atenúa las demás |
 | `.is-up` | `.valor` | Ocho valores | Sin espacio debajo | La ventana se abre hacia arriba |
 | `.is-done` | Botón del formulario | Formulario | Al enviar, durante 1,4 s | Muestra ✓ (`.ico-swap`) |
+| `.is-ready` | `.ticker` | Cinta de lemas | Al cargar `site.js` | Permite el movimiento y muestra el botón (sin «reducir movimiento») |
+| `.is-still` | `.ticker` | Cinta de lemas | Cursor o foco de teclado dentro, o pausa manual | Pausa la animación sin perder la posición |
 
 **Ganchos `data-*`**
 
@@ -569,12 +578,14 @@ Los patrones organizan los componentes; no son piezas visuales. Las reglas de es
 | `data-valor` | Cada valor | Ocho valores |
 | `data-obi` | Cada cinturón | Cinturones |
 | `data-fit` | Título de «Empieza hoy» | Título que nunca se corta |
+| `data-ticker` | Cinta de lemas | Cinta de lemas |
 | `data-valores`, `data-obis` | Contenedores de valores y cinturones | Ninguno (§14) |
 
 **Atributos ARIA que actualiza JavaScript:**
 - `aria-expanded`: menú, barra lateral, valores y cinturones;
 - `aria-current`: barra lateral;
-- `aria-invalid`: campos del formulario.
+- `aria-invalid`: campos del formulario;
+- `aria-pressed`: botón de pausa de la cinta.
 
 ## 14. Notas de implementación
 
@@ -606,7 +617,7 @@ Son hechos del código actual; no son reglas de diseño ni tareas. Los números 
 14. **Clases genéricas cortas** que dependen del contexto: `.k`, `.d`, `.n`, `.v`, `.s`, `.q`, `.go`, `.top`, `.big`, `.row`, `.arr`, `.dot`, `.sub`, `.links`, `.short`, `.long`, `.mail`, `.lb`.
 15. **Ubicación de los estilos:** `.pillar` y `.g3b` están en `05-sections.css` aunque solo se usan en Programa; `.crit__q` está en `06-dojo.css` y se usa también en Inicio.
 16. **`.js` se agrega dos veces:** en `layout.html` y al inicio de `site.js`.
-17. **Comentario de cabecera de `site.js` desactualizado:** lista seis módulos, con un formulario anterior; hoy son siete.
+17. **Comentario de cabecera de `site.js` desactualizado:** lista seis módulos, con un formulario anterior; hoy son ocho.
 18. **Estados:** no hay estilos `:disabled`, porque no hay controles deshabilitados; `:active` solo existe en el grupo de botones.
 19. **Movimiento reducido:** cada archivo de `00` a `06` tiene su propio bloque. `07-programa.css` no tiene, porque solo usa las variables de duración, que ya valen 0 en ese caso.
 20. **Tres llamados finales**, con estructuras propias (§5.5).

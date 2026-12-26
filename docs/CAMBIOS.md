@@ -312,3 +312,36 @@ Corrección técnica de publicación. No cambia nada visible en las páginas exi
   - `package.json`, `build.mjs`, `src/` y la página 404 en sí;
   - redirecciones a la barra final, dominio propio (se sigue manejando en el panel; el archivo no declara rutas) y dirección de `workers.dev`.
 - **Documentación:** `README.md` (sección de publicación y estructura) y `CLAUDE.md`.
+
+## 25. Kokoro Web 4.5 — Pausa de la cinta de lemas (accesibilidad)
+
+La cinta de lemas de Inicio se movía sin pausa posible: solo se detenía con «reducir movimiento». Ahora se puede pausar, como pide WCAG 2.2.2 (pausar, detener u ocultar). El aspecto, los textos y las medidas de la banda siguen iguales.
+
+- **Criterio aprobado:**
+  - pausa automática mientras el cursor o el foco del teclado están en la cinta;
+  - botón circular de 44 × 44 px a la derecha, que fija la pausa;
+  - la pausa manual tiene prioridad: solo el botón la quita, y salir con el cursor o con el foco no la reanuda;
+  - sin guardar el estado entre cargas;
+  - con «reducir movimiento», la cinta queda quieta y sin botón.
+- **Cómo funciona:**
+  - «Reanudar» vence a la pausa automática hasta que el cursor y el foco salen de la cinta; al volver a entrar, la pausa automática vuelve;
+  - en pantallas táctiles, tocar la banda no la pausa; solo cuenta el botón;
+  - el clic con el mouse no activa la pausa por foco: solo la activa el foco del teclado (`:focus-visible`);
+  - la pausa conserva la posición, y al reanudar sigue desde el mismo punto;
+  - si la preferencia de movimiento cambia con la página abierta, la cinta y el botón se ajustan al momento, sin perder la pausa manual;
+  - si JavaScript no carga, la cinta queda quieta y sin botón, para que nunca haya movimiento sin control.
+- **Accesibilidad:**
+  - el botón se llama «Pausar la cinta de lemas», con nombre fijo, y usa `aria-pressed`, que refleja solo la pausa manual;
+  - la frase sigue leyéndose una sola vez (`role="img"` en `.ticker__view`);
+  - el foco es verde sobre la banda azul;
+  - el contraste es de 11,13:1 en el ícono, 3,92:1 en el borde y 6,23:1 en el anillo.
+- **Posición:** el botón queda alineado con el margen de la página. Donde la barra lateral se muestra en columna, deja 8 px libres entre su anillo de foco y la barra.
+- **Archivos:**
+  - `src/partials/ticker.html`;
+  - `src/css/03-hero.css`;
+  - `src/js/site.js` (módulo 7, «Cinta de lemas»; la transición entre páginas pasa a ser el 8);
+  - `tools/pruebas/final.mjs`, con la sección «Cinta de lemas».
+- **Documentación:** `DESIGN.md`, `COMPONENT-INVENTORY.md` y `QUALITY-CHECKLIST.md`.
+- **Verificación:**
+  - en Chromium, compilación, revisor del sitio y pruebas `final`, `valores`, `layout` y `contraste`;
+  - sin probar: Safari, Firefox, lectores de pantalla y dispositivos reales.

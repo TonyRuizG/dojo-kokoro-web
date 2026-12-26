@@ -95,6 +95,8 @@ Las pruebas de `tools/pruebas/` usan Chromium con el servidor local `tools/servi
 | Preguntas frecuentes con Enter y Espacio, con foco visible | Script (`final`) | Verificado | |
 | Campos y botón del formulario de al menos 44 px de alto | Script (`final`) | Verificado | Escritorio y celular |
 | Menú móvil: `aria-expanded` y Escape | Script (`final`) | Verificado | |
+| Cinta de lemas: pausa con el cursor y con el foco del teclado, prioridad de la pausa manual, toques, movimiento reducido (también al cambiar con la página abierta), quieta y sin botón sin JavaScript, sin saltos al reanudar y orden de Tab | Script (`final`) | Verificado | Chromium a 1440 px e iPhone 13 emulado; Safari y Firefox sin probar |
+| Botón de la cinta: 44 × 44 px, anillo de foco completo dentro de la banda, sin cruzarse con la barra lateral y contraste de al menos 3:1 | Script (`final`) | Verificado | A 360, 390, 768, 1024, 1280 y 1440 px |
 | Contraste del texto en los escenarios que revisa `contraste.mjs` (umbrales AA: 4,5:1, o 3:1 para texto grande) | Script (`contraste`) | Verificado | A 390 px: 0 textos bajo el mínimo en las tres páginas. A 1440 px: 5 avisos por página, todos en el encabezado transparente; son falsos positivos (ver abajo). No equivale a una certificación de conformidad WCAG |
 | Movimiento reducido en los valores | Script (`valores`) | Verificado | Sin transición ni desplazamiento |
 
@@ -111,7 +113,7 @@ Las pruebas de `tools/pruebas/` usan Chromium con el servidor local `tools/servi
 
 | Comprobación | Método | Estado | Nota |
 |---|---|---|---|
-| Recorrido completo con Tab: todos los controles visibles alcanzables, en orden | Puntual (teclado emulado, 1440 y 390 px) | Verificado | |
+| Recorrido completo con Tab: todos los controles visibles alcanzables, en orden | Puntual (teclado emulado, 1440 y 390 px) | Verificado | La parada nueva de Inicio (botón de la cinta, entre «Ver horarios» y Filosofía) la comprueba `final` |
 | Recorrido con un teclado físico | Manual | Pendiente | |
 | Foco visible en todos los controles y nunca tapado por el encabezado | Puntual | Verificado | |
 | «Saltar al contenido»: primera parada de Tab, visible al recibir el foco | Puntual (Chromium) | Verificado | |
@@ -120,9 +122,9 @@ Las pruebas de `tools/pruebas/` usan Chromium con el servidor local `tools/servi
 | Cinturones: botones con `aria-expanded`, teclado, Escape devuelve el foco | Puntual | Verificado | Sin script propio |
 | Kanji decorativos con `aria-hidden` y `lang="ja"` | Puntual (análisis del HTML) | Verificado | |
 | Nombre accesible del `h1` de las portadas | Puntual | Pendiente | Los `<span>` del título no tienen espacio entre sí. Dos árboles de accesibilidad de Chromium dieron resultados distintos; confirmar con un lector de pantalla |
-| Áreas táctiles de al menos 44 × 44 px (`CLAUDE.md`) en el resto de los controles | Puntual (390 px) | Pendiente | Cajas visibles: ninguna menor de 24 px; enlaces del panel lateral, 44 px. El área invisible de los enlaces pequeños (`01-layout.css`) no se midió |
-| Movimiento reducido en todo el sitio | Puntual | Verificado | Duraciones en 0, acomodo de Inicio apagado, cinta, entrada de portada y pulso detenidos, sin transición entre páginas |
-| Lectores de pantalla | Lector | Pendiente | No se ha probado ninguno |
+| Áreas táctiles de al menos 44 × 44 px (`CLAUDE.md`) en el resto de los controles | Puntual (390 px) | Pendiente | Cajas visibles: ninguna menor de 24 px; enlaces del panel lateral, 44 px. El área invisible de los enlaces pequeños (`01-layout.css`) no se midió. El botón de la cinta mide 44 × 44 px (`final`) |
+| Movimiento reducido en todo el sitio | Puntual | Verificado | Duraciones en 0, acomodo de Inicio apagado, cinta (quieta y sin botón; lo comprueba `final`), entrada de portada y pulso detenidos, sin transición entre páginas |
+| Lectores de pantalla | Lector | Pendiente | No se ha probado ninguno. El botón de la cinta solo se revisó en el árbol de accesibilidad de Chromium |
 | Zoom del navegador al 200 % y ancho de 320 px | Manual | Pendiente | `layout` empieza en 360 px |
 | Modo de alto contraste del sistema (`forced-colors`) | Manual | Pendiente | El CSS no tiene reglas para ese modo |
 
