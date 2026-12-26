@@ -277,7 +277,7 @@ No hay una biblioteca de componentes: cada pieza es una clase de CSS más su mar
   - Inicio: solo «Ver horarios» (**Oficial**).
   - Nuestro dojo: «Conoce a los senseis» (**Oficial**).
   - Programa educativo: un botón verde y un enlace (**Implementado**).
-- **Cinta de lemas** (`.ticker`, solo en Inicio): banda azul en movimiento continuo, que se detiene con «reducir movimiento».
+- **Cinta de lemas** (`.ticker`, solo en Inicio): banda azul de 61 px en movimiento continuo. Se pausa mientras el cursor o el foco del teclado están en ella, y un botón circular de 44 px a la derecha fija la pausa; la pausa manual tiene prioridad (**Oficial**, CAMBIOS §25). Con «reducir movimiento», o si JavaScript no carga, queda quieta y sin botón.
 
 ### 4.5 Tarjetas
 
@@ -446,7 +446,7 @@ Las separaciones más repetidas son 12 px entre tarjetas, 24–28 px en listas d
 
 | Redondeo | Dónde | Documentado en |
 |---|---|---|
-| Círculos | Logo del encabezado, redes, botón de menú, botones y puntos de la barra lateral, indicadores «+», flechas de horarios y accesos, ✓ de «Empieza hoy», punto de «abiertas», números del proceso | — |
+| Círculos | Logo del encabezado, redes, botón de menú, botón de pausa de la cinta, botones y puntos de la barra lateral, indicadores «+», flechas de horarios y accesos, ✓ de «Empieza hoy», punto de «abiertas», números del proceso | — |
 | 8 px | Botón del encabezado (`.cta-h`) y botón de las portadas (`.hero__go`) | CAMBIOS §15 y §21 |
 | 18 y 22 px | Cápsula y panel de la barra lateral | CAMBIOS §21 |
 
@@ -499,7 +499,7 @@ Las tarjetas del contenido no llevan sombra.
 | `--dur-intro` | 900 ms | Entrada de la portada |
 
 **Patrones:**
-- **Oficial:** revelado de títulos con máscara, pulso del botón del encabezado, ✓ del formulario y presión al 95 %.
+- **Oficial:** revelado de títulos con máscara, pulso del botón del encabezado, ✓ del formulario, presión al 95 % y pausa de la cinta de lemas (cursor, foco del teclado y botón; CAMBIOS §25).
 - **Implementado:** entrada escalonada de la portada, cinta de lemas continua y tarjetas que suben al pasar el cursor.
 
 ### 6.6 Decorativos
